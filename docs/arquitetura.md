@@ -165,6 +165,13 @@ Os textos legais serão rascunhos e precisam de revisão jurídica antes do lan�
 
 **SEO.** Título, descrição, endereço canônico e imagem de compartilhamento em cada página, além de `sitemap.xml` e `robots.txt`. Páginas de conta não são indexadas. O domínio vem de `BETTER_AUTH_URL`, lido na execução; a mesma imagem Docker serve a qualquer domínio.
 
+**Tema.** Segue o sistema até o visitante escolher no cabeçalho; a escolha fica só no navegador. Um script no `<head>` define `data-theme` antes da primeira pintura. As cores são variáveis em `globals.css`; use-as em vez de cores fixas, ou acrescente a variante `dark:`. Os testes do axe rodam nos dois temas.
+
+**PWA.** O `manifest.ts` torna o site instalável. O service worker (`public/sw.js`, só em produção) guarda apenas `offline.html`:
+- páginas não ficam em cache, porque trazem o progresso do aluno e dados do YouTube, sujeitos ao limite de 30 dias;
+- ao alterar `offline.html`, mude a versão do cache em `sw.js`;
+- `/api/` fica de fora, e o *navigation preload* fica desligado, para não pedir duas vezes os links de uso único enviados por e-mail.
+
 ## 11. Riscos
 
 | Risco | Mitigação |

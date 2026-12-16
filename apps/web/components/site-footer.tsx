@@ -3,7 +3,7 @@ import { upstream } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 text-sm text-slate-700">
+    <footer className="border-t border-line text-sm text-muted">
       <div className="mx-auto max-w-5xl space-y-3 px-4 py-6">
         <p>
           Grade curricular baseada em{" "}

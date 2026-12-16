@@ -28,7 +28,7 @@ export default async function CurriculumPage() {
       {stages.map((stage) => (
         <section key={stage.number} aria-labelledby={`etapa-${stage.number}`}>
           <h2 id={`etapa-${stage.number}`}>{stage.name}</h2>
-          <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
+          <ul className="mt-3 divide-y divide-line border-y border-line">
             {stage.disciplines.map((d) => (
               <li key={d.slug} className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[1fr_18rem]">
                 <div>
@@ -38,7 +38,7 @@ export default async function CurriculumPage() {
                     </Link>
                   </h3>
                   {d.prerequisites.length > 0 && (
-                    <p className="mt-1 text-sm text-slate-700">
+                    <p className="mt-1 text-sm text-muted">
                       Pré-requisitos: <DisciplineLinks items={d.prerequisites} />
                     </p>
                   )}

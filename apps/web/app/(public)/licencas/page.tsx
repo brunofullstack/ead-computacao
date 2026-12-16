@@ -18,7 +18,7 @@ export default async function LicensesPage() {
         , da Universidade Brasileira Livre, sob a licença abaixo. Ela cobre a grade e os textos do
         projeto, não os vídeos, que pertencem aos seus autores.
       </p>
-      <pre lang="en" className="rounded-md bg-slate-100 p-4 text-sm whitespace-pre-wrap">
+      <pre lang="en" className="rounded-md bg-surface p-4 text-sm whitespace-pre-wrap">
         {license}
       </pre>
     </div>

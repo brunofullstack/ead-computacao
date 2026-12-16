@@ -75,10 +75,10 @@ export default async function DisciplinePage({ params }: PageProps<"/disciplinas
             .
           </p>
         ) : (
-          <ol className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
+          <ol className="mt-3 divide-y divide-line border-y border-line">
             {d.lessonList.map((lesson) => (
               <li key={lesson.id} className="flex items-baseline gap-3 py-3">
-                <span className="w-8 shrink-0 text-right text-slate-700 tabular-nums">
+                <span className="w-8 shrink-0 text-right text-muted tabular-nums">
                   {lesson.position}.
                 </span>
                 <span className="min-w-0 flex-1 wrap-anywhere">
@@ -90,11 +90,11 @@ export default async function DisciplinePage({ params }: PageProps<"/disciplinas
                     </Link>
                   )}
                   {lesson.completedAt && (
-                    <span className="ml-2 text-sm font-medium text-green-800">Concluída</span>
+                    <span className="ml-2 text-sm font-medium text-success">Concluída</span>
                   )}
                 </span>
                 {lesson.durationSeconds !== null && (
-                  <span className="text-sm whitespace-nowrap text-slate-700">
+                  <span className="text-sm whitespace-nowrap text-muted">
                     {formatDuration(lesson.durationSeconds)}
                   </span>
                 )}

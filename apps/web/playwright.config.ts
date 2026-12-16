@@ -26,6 +26,12 @@ export default defineConfig({
       testMatch: /accessibility/,
       dependencies: ["content"],
     },
+    {
+      name: "dark",
+      use: { ...devices["Desktop Chrome"], colorScheme: "dark" },
+      testMatch: /accessibility/,
+      dependencies: ["content"],
+    },
   ],
   webServer: {
     command: `pnpm --filter @ead/db migrate && pnpm --filter @ead/db seed && pnpm build && pnpm start --port ${port}`,

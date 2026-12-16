@@ -32,7 +32,7 @@ export default async function SpecializationPage({ params }: Props) {
       {status === "under_construction" && (
         <p className="mt-3">Esta trilha ainda está em construção no projeto original.</p>
       )}
-      <ol className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+      <ol className="mt-6 divide-y divide-line border-y border-line">
         {courses.map((course) => (
           <ExternalCourse key={course.id} course={course} source={course} />
         ))}

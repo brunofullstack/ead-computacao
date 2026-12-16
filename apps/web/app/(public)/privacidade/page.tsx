@@ -35,7 +35,8 @@ export default function PrivacyPage() {
       <h2>Cookies</h2>
       <p>
         Usamos apenas os cookies necessários para manter você conectado. O navegador também guarda
-        que você já viu o aviso de privacidade.
+        que você já viu o aviso de privacidade, o tema que você escolheu e uma página de aviso para
+        quando faltar conexão.
       </p>
       <h2>YouTube</h2>
       <p>

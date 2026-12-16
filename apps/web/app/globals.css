@@ -1,14 +1,40 @@
 @import "tailwindcss";
 
+/* The attribute is always set before the first paint: see lib/theme.ts. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
+  --color-canvas: #ffffff; /* also in lib/theme.ts and public/offline.html */
+  --color-surface: var(--color-slate-100);
+  --color-line: var(--color-slate-200);
+  --color-ink: var(--color-slate-900);
+  --color-muted: var(--color-slate-700);
   --color-brand: #1d4ed8;
-  --color-brand-dark: #1e3a8a;
+  --color-brand-hover: #1e3a8a;
+  --color-on-brand: #ffffff;
   --color-danger: #b91c1c;
+  --color-success: var(--color-green-800);
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    @variant dark {
+      color-scheme: dark;
+      --color-canvas: #020617;
+      --color-surface: var(--color-slate-900);
+      --color-line: var(--color-slate-800);
+      --color-ink: var(--color-slate-100);
+      --color-muted: var(--color-slate-300);
+      --color-brand: #60a5fa;
+      --color-brand-hover: #93c5fd;
+      --color-on-brand: #020617;
+      --color-danger: #f87171;
+      --color-success: var(--color-green-400);
+    }
+  }
   body {
-    @apply bg-white text-slate-900 antialiased;
+    @apply bg-canvas text-ink antialiased;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
@@ -22,7 +48,7 @@
 }
 
 @utility link {
-  @apply text-brand underline underline-offset-2 hover:text-brand-dark;
+  @apply text-brand underline underline-offset-2 hover:text-brand-hover;
 }
 
 @utility button {

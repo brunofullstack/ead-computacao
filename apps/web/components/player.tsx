@@ -49,7 +49,7 @@ export function Player({ title, videoId, originalUrl, embeddable }: Props) {
             href={originalUrl}
             target="_blank"
             rel="noopener"
-            className="button bg-brand text-white hover:bg-brand-dark"
+            className="button bg-brand text-on-brand hover:bg-brand-hover"
           >
             Assistir no YouTube (nova aba)
           </a>

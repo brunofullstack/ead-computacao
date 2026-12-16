@@ -32,7 +32,7 @@ export function Field({
         {...input}
       />
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-slate-700">
+        <p id={`${id}-hint`} className="mt-1 text-sm text-muted">
           {hint}
         </p>
       )}
@@ -50,9 +50,9 @@ export function Checkbox({ name, children }: { name: string; children: ReactNode
 }
 
 const variants = {
-  primary: "bg-brand text-white hover:bg-brand-dark",
-  secondary: "border border-slate-500 hover:bg-slate-100",
-  danger: "border border-danger text-danger hover:bg-red-50",
+  primary: "bg-brand text-on-brand hover:bg-brand-hover",
+  secondary: "border border-slate-500 hover:bg-surface",
+  danger: "border border-danger text-danger hover:bg-red-50 dark:hover:bg-red-950",
 };
 
 export function Button({
@@ -88,7 +88,7 @@ export function StatusMessage({ status }: { status?: Status | null }) {
       <p role="alert" className="text-danger">
         {status?.kind === "error" && status.text}
       </p>
-      <p role="status" className="text-green-800">
+      <p role="status" className="text-success">
         {status?.kind === "success" && status.text}
       </p>
     </div>

@@ -8,10 +8,10 @@ export const statusLabels: Record<DisciplineStatus, string> = {
 };
 
 const styles: Record<DisciplineStatus, string> = {
-  completed: "bg-green-100 text-green-900",
-  waived: "bg-violet-100 text-violet-900",
-  open: "bg-blue-100 text-blue-900",
-  locked: "bg-slate-200 text-slate-800",
+  completed: "bg-green-100 text-green-900 dark:bg-green-950 dark:text-green-200",
+  waived: "bg-violet-100 text-violet-900 dark:bg-violet-950 dark:text-violet-200",
+  open: "bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-200",
+  locked: "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200",
 };
 
 export function StatusBadge({ status }: { status: DisciplineStatus }) {

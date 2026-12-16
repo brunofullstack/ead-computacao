@@ -11,10 +11,10 @@ const HEADER = 40;
 const LANE = 5;
 
 const styles: Record<DisciplineStatus, string> = {
-  completed: "border-green-700 bg-green-50",
-  waived: "border-violet-700 bg-violet-50",
-  open: "border-brand bg-blue-50",
-  locked: "border-slate-400 bg-white",
+  completed: "border-green-700 bg-green-50 dark:border-green-500 dark:bg-green-950",
+  waived: "border-violet-700 bg-violet-50 dark:border-violet-400 dark:bg-violet-950",
+  open: "border-brand bg-blue-50 dark:bg-blue-950",
+  locked: "border-slate-400 bg-canvas dark:border-slate-600",
 };
 
 interface Node extends DisciplineNode {
@@ -82,7 +82,7 @@ export function CurriculumMap({ stages }: Props) {
                 markerEnd="url(#arrow)"
                 strokeWidth={highlighted ? 2.5 : 1.5}
                 className={
-                  highlighted ? "stroke-brand" : active ? "stroke-slate-200" : "stroke-slate-500"
+                  highlighted ? "stroke-brand" : active ? "stroke-line" : "stroke-slate-500"
                 }
               />
             );
@@ -112,7 +112,7 @@ export function CurriculumMap({ stages }: Props) {
                       style={{ left: node.x, top: node.y, ...NODE }}
                     >
                       <span className="font-medium">{node.name}</span>
-                      <span className="text-xs text-slate-700">{statusLabels[node.status]}</span>
+                      <span className="text-xs text-muted">{statusLabels[node.status]}</span>
                     </Link>
                   </li>
                 ))}

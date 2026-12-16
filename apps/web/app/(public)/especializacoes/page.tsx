@@ -21,7 +21,7 @@ export default async function SpecializationsPage() {
       </p>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {specializations.map((s) => (
-          <li key={s.slug} className="rounded-md border border-slate-300 p-5">
+          <li key={s.slug} className="rounded-md border border-slate-300 p-5 dark:border-slate-700">
             <h2 className="mt-0">
               {s.courseCount > 0 ? (
                 <Link href={`/especializacoes/${s.slug}`} className="link">
@@ -31,7 +31,7 @@ export default async function SpecializationsPage() {
                 s.name
               )}
             </h2>
-            <p className="mt-1 text-sm text-slate-700">
+            <p className="mt-1 text-sm text-muted">
               {s.courseCount > 0 ? `${s.courseCount} cursos` : "Em breve"}
               {s.status === "under_construction" && " (em construção)"}
             </p>

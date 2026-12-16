@@ -26,15 +26,15 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           Livre.
         </p>
         <p className="flex flex-wrap gap-3">
-          <Link href="/grade" className="button bg-brand text-white hover:bg-brand-dark">
+          <Link href="/grade" className="button bg-brand text-on-brand hover:bg-brand-hover">
             Ver a grade
           </Link>
-          <Link href="/cadastrar" className="button border border-slate-500 hover:bg-slate-100">
+          <Link href="/cadastrar" className="button border border-slate-500 hover:bg-surface">
             Criar conta
           </Link>
         </p>
       </div>
-      <ol className="grid gap-6 border-t border-slate-200 pt-8 sm:grid-cols-3">
+      <ol className="grid gap-6 border-t border-line pt-8 sm:grid-cols-3">
         {steps.map(([title, text]) => (
           <li key={title}>
             <h2 className="mt-0">{title}</h2>

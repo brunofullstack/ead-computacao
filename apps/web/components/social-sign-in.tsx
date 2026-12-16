@@ -13,7 +13,7 @@ export function SocialSignIn({ providers }: { providers: Record<Provider, boolea
   if (enabled.length === 0) return null;
 
   return (
-    <div className="mt-6 space-y-3 border-t border-slate-200 pt-6">
+    <div className="mt-6 space-y-3 border-t border-line pt-6">
       {enabled.map((provider) => (
         <Button
           key={provider}

@@ -59,7 +59,7 @@ export default async function LessonPage({ params }: Props) {
       ) : (
         <>
           {lesson.provider === "demo" ? (
-            <p className="rounded-md bg-slate-100 p-6">
+            <p className="rounded-md bg-surface p-6">
               Aula de demonstração, sem vídeo. As aulas reais aparecem depois da sincronização com o
               YouTube.
             </p>
@@ -84,7 +84,7 @@ export default async function LessonPage({ params }: Props) {
               />
               <ProgressBar lessons={discipline.lessons} />
               {discipline.status === "completed" && (
-                <p className="font-medium text-green-800">
+                <p className="font-medium text-success">
                   Você concluiu esta disciplina.{" "}
                   <Link href="/grade" className="link">
                     Escolher a próxima
@@ -105,7 +105,7 @@ export default async function LessonPage({ params }: Props) {
 
       <nav
         aria-label="Aulas"
-        className="flex flex-wrap justify-between gap-3 border-y border-slate-200 py-2"
+        className="flex flex-wrap justify-between gap-3 border-y border-line py-2"
       >
         {previous ? (
           <Link

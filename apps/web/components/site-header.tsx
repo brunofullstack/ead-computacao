@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { NavLink } from "./nav-link";
+import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   ["/grade", "Grade"],
@@ -11,11 +12,11 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-slate-200">
+    <header className="border-b border-line">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 px-4 py-2">
         <Link
           href="/"
-          className="mr-auto flex min-h-11 min-w-0 flex-1 basis-40 items-center leading-tight font-semibold text-balance"
+          className="mr-auto flex min-h-11 min-w-0 flex-1 basis-24 items-center leading-tight font-semibold text-balance"
         >
           {site.name}
         </Link>
@@ -30,6 +31,7 @@ export function SiteHeader() {
           </ul>
           <NavLink href="/conta" label="Minha conta" />
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   );

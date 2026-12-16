@@ -22,7 +22,7 @@ export function ExternalCourse({ course, source }: Props) {
           </a>
         </h3>
         <p className="text-sm">{course.topics.join(" · ")}</p>
-        {effort && <p className="text-sm text-slate-700">Dedicação sugerida: {effort}</p>}
+        {effort && <p className="text-sm text-muted">Dedicação sugerida: {effort}</p>}
         {course.note && <p className="text-sm font-medium">{course.note}</p>}
       </div>
       <SourceInfo source={source} />

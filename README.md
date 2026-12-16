@@ -13,6 +13,8 @@ Plataforma de autoestudo em Ciência da Computação, em português do Brasil. O
 - Progresso por aula e por disciplina, e a opção "Já domino este conteúdo"
 - Exportação dos dados e exclusão da conta pelo próprio aluno
 - Aulas sincronizadas com o YouTube; o player só carrega após o clique
+- Tema claro ou escuro, conforme o sistema ou a escolha do visitante
+- Instalável no celular e no computador (PWA), com aviso quando falta conexão
 
 ## Como contribuir
 

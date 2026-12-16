@@ -15,7 +15,7 @@ export default function ResourcesPage() {
       {curriculum.preStudy.map((topic) => (
         <section key={topic.slug}>
           <h2>{topic.name}</h2>
-          <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
+          <ul className="mt-3 divide-y divide-line border-y border-line">
             {topic.courses.map((course) => (
               <ExternalCourse key={course.slug} course={course} source={course.source} />
             ))}
@@ -24,7 +24,7 @@ export default function ResourcesPage() {
       ))}
       <section>
         <h2>Onde praticar</h2>
-        <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
+        <ul className="mt-3 divide-y divide-line border-y border-line">
           {curriculum.practiceResources.map((resource) => (
             <li key={resource.url} className="py-4">
               <h3 className="font-medium">

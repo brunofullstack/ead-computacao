@@ -8,7 +8,7 @@ interface Props {
 
 export function LockedNotice({ missing, signedIn }: Props) {
   return (
-    <div className="space-y-2 rounded-md border border-slate-400 bg-slate-50 p-4">
+    <div className="space-y-2 rounded-md border border-slate-400 bg-slate-50 dark:border-slate-600 dark:bg-slate-900 p-4">
       <p>
         <strong>Disciplina bloqueada.</strong> Para abrir, conclua antes:{" "}
         <DisciplineLinks items={missing} />.
