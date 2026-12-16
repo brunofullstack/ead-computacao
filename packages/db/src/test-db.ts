@@ -24,7 +24,8 @@ export function describeWithDb(name: string, suite: (getDb: () => Db) => void) {
     });
     afterAll(async () => {
       await db.$client.end();
-      await admin.execute(`drop database ${database} with (force)`);
+      // Not "with (force)": it would kill connections that are still closing, an unhandled error.
+      await admin.execute(`drop database ${database}`);
       await admin.$client.end();
     });
     suite(() => db);
