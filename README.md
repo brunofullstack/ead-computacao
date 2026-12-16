@@ -73,7 +73,7 @@ pnpm db:sync
 
 A política do YouTube só permite guardar esses dados por 30 dias sem atualização. Por isso, em produção:
 
-- agende `pnpm db:sync` para rodar **todos os dias**;
+- `pnpm db:sync` precisa rodar **todos os dias** (o serviço `ead-sync` do `docker-compose.prod.yml` faz isso);
 - monitore `/api/health/content`, que responde 503 se as aulas passarem 7 dias sem atualização.
 
 O comando termina com erro se alguma playlist falhar, sem afetar as demais. Dados com mais de 29 dias são apagados; o link e o progresso dos alunos ficam.
@@ -90,6 +90,14 @@ pnpm db:seed
 ```
 
 ## Produção
+
+O `docker-compose.prod.yml` serve para um servidor que já tem outros projetos e um Traefik com o provider Docker ativo. Ele não publica portas no host: o Traefik acessa a aplicação pela rede Docker.
+
+1. Aponte o DNS do domínio para o servidor.
+2. Copie `.env.production.example` para `.env` e preencha os valores.
+3. Rode `docker compose up -d --build`. Para atualizar, rode `git pull` e repita o comando.
+
+As migrações, a grade e a sincronização diária das aulas rodam automaticamente.
 
 - `/api/health` indica se a aplicação e o banco respondem.
 
