@@ -31,12 +31,19 @@ export default function PrivacyPage() {
           progresso e liberar disciplinas.
         </li>
       </ul>
-      <p>Não usamos anúncios nem ferramentas de análise de comportamento.</p>
+      <p>Não mostramos anúncios.</p>
+      <h2>Google Analytics</h2>
+      <p>
+        Usamos o Google Tag Manager e o Google Analytics para entender como o site é usado. O Google
+        recebe as páginas visitadas, cliques, downloads, uso de formulários, dados do navegador e
+        localização aproximada. Também pode receber, de forma codificada, e-mail, telefone e
+        endereço digitados ou exibidos nas páginas.
+      </p>
       <h2>Cookies</h2>
       <p>
-        Usamos apenas os cookies necessários para manter você conectado. O navegador também guarda
-        que você já viu o aviso de privacidade, o tema que você escolheu e uma página de aviso para
-        quando faltar conexão.
+        Usamos cookies necessários para manter você conectado e cookies do Google Analytics para
+        medir o uso do site. O navegador também guarda que você já viu o aviso de privacidade, o
+        tema que você escolheu e uma página de aviso para quando faltar conexão.
       </p>
       <h2>YouTube</h2>
       <p>

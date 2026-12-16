@@ -45,7 +45,8 @@ test("student finishes a discipline and opens the next one", async ({ page, requ
 test("the video only loads from YouTube after the visitor asks", async ({ page }) => {
   const external: string[] = [];
   page.on("request", (r) => {
-    if (new URL(r.url()).hostname !== "localhost") external.push(r.url());
+    const { hostname } = new URL(r.url());
+    if (hostname !== "localhost" && hostname !== "www.googletagmanager.com") external.push(r.url());
   });
   await page.route("https://www.youtube-nocookie.com/**", (route) =>
     route.fulfill({ contentType: "text/html", body: "<p>player</p>" }),

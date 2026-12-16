@@ -14,6 +14,8 @@ export default defineConfig({
     baseURL,
     locale: "pt-BR",
     trace: "retain-on-failure",
+    // The tests must not count as visits in Google Analytics.
+    launchOptions: { args: ["--host-resolver-rules=MAP *.googletagmanager.com ~NOTFOUND"] },
     // Set to "chrome" where Playwright's own browser is not supported (Ubuntu 20.04).
     channel: process.env.PLAYWRIGHT_CHANNEL,
   },

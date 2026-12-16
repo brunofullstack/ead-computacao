@@ -139,11 +139,11 @@ Todas as FKs para `user` usam `ON DELETE CASCADE`: excluir a conta apaga os dado
 
 ## 8. Segurança e LGPD
 
-- Dados coletados: nome, e-mail, senha (hash), progresso, consentimentos e dados técnicos de sessão (IP e navegador, gravados pelo Better Auth). Sem analytics no MVP.
+- Dados coletados: nome, e-mail, senha (hash), progresso, consentimentos e dados técnicos de sessão (IP e navegador, gravados pelo Better Auth). Google Analytics via Tag Manager (`lib/analytics.ts`), só em produção e nunca em `/redefinir-senha`, cujo endereço contém um token.
 - Aceite de privacidade e termos no cadastro, com versão e data. Para visitantes, aviso com link na primeira visita.
 - A política de privacidade cita os YouTube API Services e aponta para a política do Google; os termos apontam para os Termos do YouTube. Ambas são exigências da API.
 - Exportação e exclusão de conta pelo próprio usuário, com confirmação por e-mail.
-- Cookies `HttpOnly`, `Secure` e `SameSite`; limite de tentativas de login; CSP liberando só o player do YouTube; segredos apenas em variáveis de ambiente.
+- Cookies `HttpOnly`, `Secure` e `SameSite`; limite de tentativas de login; CSP liberando só o player do YouTube e o Google Analytics; segredos apenas em variáveis de ambiente.
 - Rodapé em todas as páginas: copyright da UBL, link para a licença MIT e aviso de que a plataforma não é afiliada à UBL nem emite diploma.
 - Certificados ficam fora do MVP.
 

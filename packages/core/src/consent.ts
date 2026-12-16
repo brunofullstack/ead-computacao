@@ -3,7 +3,7 @@
  * every user accept it again on their next visit.
  */
 export const REQUIRED_CONSENTS = {
-  privacy: "2026-12-15",
+  privacy: "2026-12-16",
   terms: "2026-12-15",
   adult_declaration: "2026-12-15",
 } as const;

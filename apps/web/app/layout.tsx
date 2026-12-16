@@ -5,6 +5,7 @@ import { PrivacyNotice } from "@/components/privacy-notice";
 import { ServiceWorker } from "@/components/service-worker";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { analyticsScript } from "@/lib/analytics";
 import { getEnv } from "@/lib/env";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
@@ -28,6 +29,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {process.env.NODE_ENV === "production" && (
+          <script dangerouslySetInnerHTML={{ __html: analyticsScript }} />
+        )}
       </head>
       <body className="flex min-h-dvh flex-col">
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:p-3">
