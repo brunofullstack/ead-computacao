@@ -1,5 +1,5 @@
 export const site = {
-  name: "Universidade Brasileira Livre - Ciência da Computação",
+  name: "Computação Livre",
   // Placeholders: the project owner must define these before launch.
   dataController: "[responsável a definir]",
   privacyContact: "[contato a definir]",

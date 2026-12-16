@@ -6,7 +6,7 @@ Decisões do responsável pelo projeto:
 - Next.js único, sem NestJS, e sem multi-tenant.
 - O aluno pode declarar "Já domino este conteúdo" para liberar as disciplinas dependentes.
 - Idade mínima de 18 anos no lançamento, por autodeclaração.
-- Nome do projeto: Universidade Brasileira Livre - Ciência da Computação (16/12/2026).
+- Nome do projeto: Computação Livre (16/12/2026), com "baseado na grade da Universidade Brasileira Livre" como crédito. O nome da UBL não é usado como marca, porque não há autorização.
 - Responsável pelos dados e contato: a definir (marcadores até o lançamento).
 
 ## 1. Visão geral

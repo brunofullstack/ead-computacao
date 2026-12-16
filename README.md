@@ -1,4 +1,6 @@
-# Universidade Brasileira Livre - Ciência da Computação
+# Computação Livre
+
+_Baseado na grade da Universidade Brasileira Livre. Projeto independente, sem afiliação._
 
 Plataforma de autoestudo em Ciência da Computação, em português do Brasil. O aluno segue uma grade de 35 disciplinas, assiste às aulas, acompanha o progresso e abre novas disciplinas ao concluir os pré-requisitos. As aulas são vídeos públicos de universidades e professores brasileiros, sempre com crédito.
 

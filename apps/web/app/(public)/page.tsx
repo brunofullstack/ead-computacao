@@ -21,7 +21,10 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       )}
       <div className="max-w-2xl space-y-6">
         <h1 className="sm:text-5xl">Estude Ciência da Computação em português, de graça</h1>
-        <p className="text-lg">35 disciplinas em 7 etapas, no seu ritmo.</p>
+        <p className="text-lg">
+          35 disciplinas em 7 etapas, no seu ritmo. Baseado na grade da Universidade Brasileira
+          Livre.
+        </p>
         <p className="flex flex-wrap gap-3">
           <Link href="/grade" className="button bg-brand text-white hover:bg-brand-dark">
             Ver a grade
