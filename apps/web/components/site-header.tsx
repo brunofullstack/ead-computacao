@@ -1,0 +1,36 @@
+import Link from "next/link";
+import { site } from "@/lib/site";
+import { NavLink } from "./nav-link";
+
+const links = [
+  ["/grade", "Grade"],
+  ["/mapa", "Mapa"],
+  ["/especializacoes", "Especializações"],
+  ["/recursos", "Recursos"],
+] as const;
+
+export function SiteHeader() {
+  return (
+    <header className="border-b border-slate-200">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 px-4 py-2">
+        <Link
+          href="/"
+          className="mr-auto flex min-h-11 min-w-0 flex-1 basis-40 items-center leading-tight font-semibold text-balance"
+        >
+          {site.name}
+        </Link>
+        {/* On small screens the account stays next to the name and the links go below. */}
+        <nav aria-label="Principal" className="contents">
+          <ul className="order-last flex w-full flex-wrap gap-x-5 sm:order-none sm:w-auto">
+            {links.map(([href, label]) => (
+              <li key={href}>
+                <NavLink href={href} label={label} />
+              </li>
+            ))}
+          </ul>
+          <NavLink href="/conta" label="Minha conta" />
+        </nav>
+      </div>
+    </header>
+  );
+}

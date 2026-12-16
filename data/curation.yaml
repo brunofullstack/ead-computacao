@@ -1,0 +1,50 @@
+# Complementos revisados à mão. Só registre o que a fonte afirma, com a evidência.
+#
+# Campos por disciplina (slug), todos opcionais:
+#   institution: instituição, exibida em cada aula
+#   evidence:    de onde veio a informação
+#   author:      autor real, quando o canal não é o autor
+#   lessons:     intervalo da playlist, contado a partir de 1: { from: 1, to: 20 }
+#
+# Sem institution, a plataforma mostra "não informada".
+
+calculo-i: { institution: Universidade de São Paulo (USP), evidence: canal oficial "Canal USP" }
+calculo-ii: { institution: Universidade de São Paulo (USP), evidence: canal oficial "Canal USP" }
+calculo-iii: { institution: Universidade de São Paulo (USP), evidence: canal oficial "Canal USP" }
+algebra-linear-i:
+  institution: Escola Politécnica da USP
+  evidence: nome do canal
+banco-de-dados: { institution: UNIVESP, evidence: nome do canal }
+matematica-discreta:
+  institution: Universidade Federal do Ceará (UFC)
+  evidence: título da playlist cita "DC-UFC"
+metodos-numericos-i:
+  institution: Universidade Federal do Ceará (UFC)
+  evidence: título da primeira aula cita "UFC"
+teoria-da-computacao:
+  institution: Universidade Federal do Ceará (UFC), campus Crateús
+  evidence: nome do canal
+programacao-funcional-em-haskell:
+  institution: Universidade Federal do ABC (UFABC)
+  evidence: título da playlist
+programacao-matematica:
+  institution: Universidade Federal do ABC (UFABC)
+  evidence: título da playlist
+fundamentos-de-computacao-grafica:
+  institution: Instituto de Informática da UFRGS
+  evidence: título da playlist
+deep-learning:
+  institution: Universidade Tecnológica Federal do Paraná (UTFPR)
+  evidence: título da playlist
+metodologia-da-pesquisa:
+  institution: Instituto de Computação da UFF
+  evidence: nome do canal
+
+# Python I e II usam a mesma playlist na grade original. Até a divisão ser
+# decidida (campo "lessons"), as duas mostram a playlist completa.
+introducao-a-ciencia-da-computacao-com-python-i:
+  institution: IME-USP
+  evidence: canal "CCSL do IME/USP"
+introducao-a-ciencia-da-computacao-com-python-ii:
+  institution: IME-USP
+  evidence: canal "CCSL do IME/USP"

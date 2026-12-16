@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+**/node_modules
+**/.next
+**/test-results
+**/playwright-report
+data/link-report.json
+data/embed-sample.json

@@ -1,0 +1,45 @@
+name: ead
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ead
+      POSTGRES_PASSWORD: ead
+      POSTGRES_DB: ead
+    ports: ["127.0.0.1:5434:5432"]
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ead -d ead"]
+      interval: 5s
+      retries: 10
+
+  # Catches every e-mail sent in development: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.28
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+
+  migrate:
+    profiles: [app]
+    build: { context: ., target: tools }
+    command: sh -c "pnpm db:migrate && pnpm db:seed"
+    environment:
+      DATABASE_URL: postgres://ead:ead@postgres:5432/ead
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  web:
+    profiles: [app]
+    build: { context: ., target: web }
+    ports: ["127.0.0.1:3000:3000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://ead:ead@postgres:5432/ead
+      SMTP_URL: smtp://mailpit:1025
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  postgres:

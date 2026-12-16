@@ -1,0 +1,2672 @@
+{
+  "meta": {
+    "extractedAt": "2026-12-16T00:23:21+00:00",
+    "upstream": {
+      "repository": "https://github.com/Universidade-Livre/ciencia-da-computacao",
+      "commit": "b995c118fdb3929412004ee041a25c77cb0aa997",
+      "commitDate": "2026-05-20T20:56:38-03:00"
+    },
+    "attribution": {
+      "license": "MIT",
+      "copyright": "Copyright (c) 2021 Universidade Brasileira Livre",
+      "scope": "Curriculum structure and text only; linked third-party content keeps its own license."
+    }
+  },
+  "stages": [
+    {
+      "number": 1,
+      "name": "1ª Etapa"
+    },
+    {
+      "number": 2,
+      "name": "2ª Etapa"
+    },
+    {
+      "number": 3,
+      "name": "3ª Etapa"
+    },
+    {
+      "number": 4,
+      "name": "4ª Etapa"
+    },
+    {
+      "number": 5,
+      "name": "5ª Etapa"
+    },
+    {
+      "number": 6,
+      "name": "6ª Etapa"
+    },
+    {
+      "number": 7,
+      "name": "7ª Etapa"
+    }
+  ],
+  "disciplines": [
+    {
+      "slug": "circuitos-digitais",
+      "name": "Circuitos Digitais",
+      "stage": 1,
+      "order": 1,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://www.youtube.com/playlist?list=PLXyWBo_coJnMYO9Na3t-oYsc2X4kPJBWf",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLXyWBo_coJnMYO9Na3t-oYsc2X4kPJBWf",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/01_digital_circuits.md"
+    },
+    {
+      "slug": "matematica-discreta",
+      "name": "Matemática Discreta",
+      "stage": 1,
+      "order": 2,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=KGoSTh1sgyM&list=PL6mfjjCaO1WrEJ0JKRyXO3QjaPkJaSvAS",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PL6mfjjCaO1WrEJ0JKRyXO3QjaPkJaSvAS",
+          "videoId": "KGoSTh1sgyM"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/02_discrete_mathematics.md"
+    },
+    {
+      "slug": "linguagens-de-programacao",
+      "name": "Linguagens de Programação",
+      "stage": 1,
+      "order": 3,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=xfDdxqbkiSQ&list=PLnzT8EWpmbka4KukGR184tifzqcuq_ZDv",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLnzT8EWpmbka4KukGR184tifzqcuq_ZDv",
+          "videoId": "xfDdxqbkiSQ"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/03_programming_languages.md"
+    },
+    {
+      "slug": "introducao-a-ciencia-da-computacao-com-python-i",
+      "name": "Introdução à Ciência da Computação com Python I",
+      "stage": 1,
+      "order": 4,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/04_intro_python.md"
+    },
+    {
+      "slug": "geometria-analitica",
+      "name": "Geometria Analítica",
+      "stage": 1,
+      "order": 5,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=ijkDjQT7UPM&list=PL82Svt6JAgOH3M6TCELx8oegTVCriUg3L",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PL82Svt6JAgOH3M6TCELx8oegTVCriUg3L",
+          "videoId": "ijkDjQT7UPM"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/05_analytic_geometry.md"
+    },
+    {
+      "slug": "calculo-i",
+      "name": "Cálculo I",
+      "stage": 2,
+      "order": 1,
+      "prerequisites": [
+        "geometria-analitica"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=WgHUHPlJETs&list=PLAudUnJeNg4tr-aiNyYCXE46L3qEZ2Nzx",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLAudUnJeNg4tr-aiNyYCXE46L3qEZ2Nzx",
+          "videoId": "WgHUHPlJETs"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/06_intro_calculus.md"
+    },
+    {
+      "slug": "algebra-linear-i",
+      "name": "Álgebra Linear I",
+      "stage": 2,
+      "order": 2,
+      "prerequisites": [
+        "geometria-analitica"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/playlist?list=PLIEzh1OveCVczEZAjhVIVd7Qs-X8ILgnI",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLIEzh1OveCVczEZAjhVIVd7Qs-X8ILgnI",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/07_intro_linear_algebra.md"
+    },
+    {
+      "slug": "estruturas-de-dados",
+      "name": "Estruturas de Dados",
+      "stage": 2,
+      "order": 3,
+      "prerequisites": [
+        "matematica-discreta",
+        "introducao-a-ciencia-da-computacao-com-python-i"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=0hT3EKGhbpI&list=PLndfcZyvAqbofQl2kLLdeWWjCcPlOPnrW",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLndfcZyvAqbofQl2kLLdeWWjCcPlOPnrW",
+          "videoId": "0hT3EKGhbpI"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/08_data_structure.md"
+    },
+    {
+      "slug": "introducao-a-ciencia-da-computacao-com-python-ii",
+      "name": "Introdução à Ciência da Computação com Python II",
+      "stage": 2,
+      "order": 4,
+      "prerequisites": [
+        "introducao-a-ciencia-da-computacao-com-python-i"
+      ],
+      "source": {
+        "originalUrl": "https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/09_python.md"
+    },
+    {
+      "slug": "laboratorio-de-programacao-orientada-a-objetos-i",
+      "name": "Laboratório de Programação Orientada a Objetos I",
+      "stage": 2,
+      "order": 5,
+      "prerequisites": [
+        "introducao-a-ciencia-da-computacao-com-python-i"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/playlist?list=PLTeQ2u81sjqfsFNWrUCIoqJZBSJrai8M7",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLTeQ2u81sjqfsFNWrUCIoqJZBSJrai8M7",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/10_object_orientation.md"
+    },
+    {
+      "slug": "algoritmos-em-grafos",
+      "name": "Algoritmos em Grafos",
+      "stage": 3,
+      "order": 1,
+      "prerequisites": [
+        "estruturas-de-dados"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=fjOiu6CD5pc&list=PLrPn-zKAOzUzKdPqFNF52g-i9p1f-vmsk",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLrPn-zKAOzUzKdPqFNF52g-i9p1f-vmsk",
+          "videoId": "fjOiu6CD5pc"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/11_graph_algorithms.md"
+    },
+    {
+      "slug": "arquitetura-de-computadores-i",
+      "name": "Arquitetura de Computadores I",
+      "stage": 3,
+      "order": 2,
+      "prerequisites": [
+        "circuitos-digitais"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/playlist?list=PLEUHFTHcrJmswfeq7QEHskgkT6HER3gK6",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLEUHFTHcrJmswfeq7QEHskgkT6HER3gK6",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/12_computer_architecture.md"
+    },
+    {
+      "slug": "probabilidade-e-estatistica",
+      "name": "Probabilidade e Estatística",
+      "stage": 3,
+      "order": 3,
+      "prerequisites": [
+        "calculo-i"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=snXf8YT7L3U&list=PLrOyM49ctTx8HWnxWRBtKrfcuf7ew_3nm",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLrOyM49ctTx8HWnxWRBtKrfcuf7ew_3nm",
+          "videoId": "snXf8YT7L3U"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/13_statistics_probability.md"
+    },
+    {
+      "slug": "calculo-ii",
+      "name": "Cálculo II",
+      "stage": 3,
+      "order": 4,
+      "prerequisites": [
+        "calculo-i"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=lQdzRBRL9Tw&list=PLAudUnJeNg4sd0TEJ9EG6hr-3d3jqrddN",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLAudUnJeNg4sd0TEJ9EG6hr-3d3jqrddN",
+          "videoId": "lQdzRBRL9Tw"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/14_advanced_calculus.md"
+    },
+    {
+      "slug": "programacao-funcional-em-haskell",
+      "name": "Programação Funcional em Haskell",
+      "stage": 3,
+      "order": 5,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=eTisiy5FB7k&list=PLYItvall0TqJ25sVTLcMhxsE0Hci58mpQ&index=1",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLYItvall0TqJ25sVTLcMhxsE0Hci58mpQ",
+          "videoId": "eTisiy5FB7k"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/15_haskell.md"
+    },
+    {
+      "slug": "analise-de-algoritmos",
+      "name": "Análise de Algoritmos",
+      "stage": 4,
+      "order": 1,
+      "prerequisites": [
+        "algoritmos-em-grafos"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=_HBTCUNPxOg&list=PLncEdvQ20-mgGanwuFczm-4IwIdIcIiha",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLncEdvQ20-mgGanwuFczm-4IwIdIcIiha",
+          "videoId": "_HBTCUNPxOg"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/16_analysis_of_algorithms.md"
+    },
+    {
+      "slug": "metodos-numericos-i",
+      "name": "Métodos Numéricos I",
+      "stage": 4,
+      "order": 2,
+      "prerequisites": [
+        "introducao-a-ciencia-da-computacao-com-python-i",
+        "calculo-i"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=a6nNQ6qKgiY&list=PLI9WiBCz67cPTTRER4CrsN0wpRN-NmjGA",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLI9WiBCz67cPTTRER4CrsN0wpRN-NmjGA",
+          "videoId": "a6nNQ6qKgiY"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/17_numeric_methods.md"
+    },
+    {
+      "slug": "banco-de-dados",
+      "name": "Banco de Dados",
+      "stage": 4,
+      "order": 3,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=pmAxIs5U1KI&list=PLxI8Can9yAHeHQr2McJ01e-ANyh3K0Lfq",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLxI8Can9yAHeHQr2McJ01e-ANyh3K0Lfq",
+          "videoId": "pmAxIs5U1KI"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/18_database.md"
+    },
+    {
+      "slug": "arquitetura-de-computadores-ii",
+      "name": "Arquitetura de Computadores II",
+      "stage": 4,
+      "order": 4,
+      "prerequisites": [
+        "introducao-a-ciencia-da-computacao-com-python-ii",
+        "arquitetura-de-computadores-i"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/playlist?list=PLEUHFTHcrJmsqKX-GDD-hBvkF8h2_BfKJ",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLEUHFTHcrJmsqKX-GDD-hBvkF8h2_BfKJ",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/19_computer_architecture_II.md"
+    },
+    {
+      "slug": "programacao-logica",
+      "name": "Programação Lógica",
+      "stage": 4,
+      "order": 5,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://youtube.com/playlist?list=PLZ-Bk6jzsb-OScKa7vhpcQXoU2uxYGaFx&si=Y52_w6CQPYEE2fLN",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLZ-Bk6jzsb-OScKa7vhpcQXoU2uxYGaFx",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/20_logical_programming.md"
+    },
+    {
+      "slug": "redes-de-computadores",
+      "name": "Redes de Computadores",
+      "stage": 5,
+      "order": 1,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://www.youtube.com/playlist?list=PLvHXLbw-JSPfKp65psX5C9tyNLHHC4uoR",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLvHXLbw-JSPfKp65psX5C9tyNLHHC4uoR",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/21_computer_network.md"
+    },
+    {
+      "slug": "introducao-a-engenharia-de-software",
+      "name": "Introdução à Engenharia de Software",
+      "stage": 5,
+      "order": 2,
+      "prerequisites": [
+        "introducao-a-ciencia-da-computacao-com-python-ii"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=h_hEI1Kfm2U&list=PLhBaeEzs3d7lsn_Mq2n3R4_api16Wkp1Q",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLhBaeEzs3d7lsn_Mq2n3R4_api16Wkp1Q",
+          "videoId": "h_hEI1Kfm2U"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/22_software_engineering.md"
+    },
+    {
+      "slug": "sistemas-operacionais",
+      "name": "Sistemas Operacionais",
+      "stage": 5,
+      "order": 3,
+      "prerequisites": [
+        "arquitetura-de-computadores-ii"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=EGn8fOf7zE0&list=PLSmh8AKk_aUn9HxFs5FnjQupdQnV56MXV",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLSmh8AKk_aUn9HxFs5FnjQupdQnV56MXV",
+          "videoId": "EGn8fOf7zE0"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/23_operating_system.md"
+    },
+    {
+      "slug": "programacao-matematica",
+      "name": "Programação Matemática",
+      "stage": 5,
+      "order": 4,
+      "prerequisites": [
+        "algebra-linear-i"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=8rrgnFCL9LM&list=PL2peXovwG2kuqXC6sECjFSiG-MT1yXMQ-",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PL2peXovwG2kuqXC6sECjFSiG-MT1yXMQ-",
+          "videoId": "8rrgnFCL9LM"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/24_math_optimization.md"
+    },
+    {
+      "slug": "fundamentos-de-computacao-grafica",
+      "name": "Fundamentos de Computação Gráfica",
+      "stage": 5,
+      "order": 5,
+      "prerequisites": [
+        "geometria-analitica"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=AVSAesOiKYY&list=PLE51fUFkeIwLXwe4rvG4EMgw7zgjP-tDx",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLE51fUFkeIwLXwe4rvG4EMgw7zgjP-tDx",
+          "videoId": "AVSAesOiKYY"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/25_fundamentals_computer_graphics.md"
+    },
+    {
+      "slug": "linguagens-formais-e-automatos",
+      "name": "Linguagens Formais e Autômatos",
+      "stage": 6,
+      "order": 1,
+      "prerequisites": [
+        "matematica-discreta"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=4zMwOozUt9U&list=PLncEdvQ20-mhD_qMeLHtLnA3XDT1Fr_k4&pp=iAQB",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLncEdvQ20-mhD_qMeLHtLnA3XDT1Fr_k4",
+          "videoId": "4zMwOozUt9U"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/26_automata_theory.md"
+    },
+    {
+      "slug": "inteligencia-artificial",
+      "name": "Inteligência Artificial",
+      "stage": 6,
+      "order": 2,
+      "prerequisites": [
+        "estruturas-de-dados",
+        "probabilidade-e-estatistica"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=-T3zDFxngf4&list=PLeejGOroKw_txh7j7S3etF5eudI2WvMx0",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLeejGOroKw_txh7j7S3etF5eudI2WvMx0",
+          "videoId": "-T3zDFxngf4"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/27_artificial_intelligence.md"
+    },
+    {
+      "slug": "sistemas-distribuidos",
+      "name": "Sistemas Distribuídos",
+      "stage": 6,
+      "order": 3,
+      "prerequisites": [
+        "redes-de-computadores"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=TEEy5f46h_Q&list=PLP0bYj2MTFcuXa4-EbBKhvehr-rkxpeR8&index=1",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLP0bYj2MTFcuXa4-EbBKhvehr-rkxpeR8",
+          "videoId": "TEEy5f46h_Q"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/28_distributed_computing.md"
+    },
+    {
+      "slug": "teoria-dos-grafos",
+      "name": "Teoria dos Grafos",
+      "stage": 6,
+      "order": 4,
+      "prerequisites": [
+        "matematica-discreta"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=kfHqZLYHfHU&list=PLndfcZyvAqbr2MLCOLEvBNX6FgD8UNWfX",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLndfcZyvAqbr2MLCOLEvBNX6FgD8UNWfX",
+          "videoId": "kfHqZLYHfHU"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/29_graphs.md"
+    },
+    {
+      "slug": "calculo-iii",
+      "name": "Cálculo III",
+      "stage": 6,
+      "order": 5,
+      "prerequisites": [
+        "calculo-ii"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=8mBTfk7s63s&list=PLAudUnJeNg4ugGUJo52dtgFZ_tCm1Ds5W",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLAudUnJeNg4ugGUJo52dtgFZ_tCm1Ds5W",
+          "videoId": "8mBTfk7s63s"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/30_multivariable_calculus.md"
+    },
+    {
+      "slug": "teoria-da-computacao",
+      "name": "Teoria da Computação",
+      "stage": 7,
+      "order": 1,
+      "prerequisites": [
+        "linguagens-formais-e-automatos"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=dWRxL30aoes&list=PLYLYA7XrlskNgCeSpJf9PQHHb8Z4WpRm4",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLYLYA7XrlskNgCeSpJf9PQHHb8Z4WpRm4",
+          "videoId": "dWRxL30aoes"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/31_theory_of_computation.md"
+    },
+    {
+      "slug": "deep-learning",
+      "name": "Deep Learning",
+      "stage": 7,
+      "order": 2,
+      "prerequisites": [
+        "inteligencia-artificial"
+      ],
+      "source": {
+        "originalUrl": "https://www.youtube.com/watch?v=0VD_2t6EdS4&list=PL9At2PVRU0ZqVArhU9QMyI3jSe113_m2-",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PL9At2PVRU0ZqVArhU9QMyI3jSe113_m2-",
+          "videoId": "0VD_2t6EdS4"
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/32_deep_learning.md"
+    },
+    {
+      "slug": "compiladores",
+      "name": "Compiladores",
+      "stage": 7,
+      "order": 3,
+      "prerequisites": [
+        "estruturas-de-dados",
+        "teoria-dos-grafos"
+      ],
+      "source": {
+        "originalUrl": "https://youtube.com/playlist?list=PLX6Nyaq0ebfhI396WlWN6WlBm-tp7vDtV&si=LoaU9lzLMuSVikgi",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLX6Nyaq0ebfhI396WlWN6WlBm-tp7vDtV",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/33_compilers.md"
+    },
+    {
+      "slug": "computacao-quantica",
+      "name": "Computação Quântica",
+      "stage": 7,
+      "order": 4,
+      "prerequisites": [
+        "calculo-iii",
+        "arquitetura-de-computadores-ii"
+      ],
+      "source": {
+        "originalUrl": "https://youtube.com/playlist?list=PLUFcRbu9t-v4peHdmDy4rtG3EnbZNS86R&si=hLYHhS2BTKRgNwMJ",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLUFcRbu9t-v4peHdmDy4rtG3EnbZNS86R",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/34_quantum_computing.md"
+    },
+    {
+      "slug": "metodologia-da-pesquisa",
+      "name": "Metodologia da Pesquisa",
+      "stage": 7,
+      "order": 5,
+      "prerequisites": [],
+      "source": {
+        "originalUrl": "https://youtube.com/playlist?list=PLclUQno6PMpQO0-XrDwWsPzRzEvjwp1__&si=0dXojlZV5EisMB6s",
+        "provider": "youtube",
+        "youtube": {
+          "playlistId": "PLclUQno6PMpQO0-XrDwWsPzRzEvjwp1__",
+          "videoId": null
+        },
+        "author": null,
+        "institution": null,
+        "license": null
+      },
+      "readingListUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/35_methodology.md"
+    }
+  ],
+  "preStudy": [
+    {
+      "slug": "tecnicas-de-estudo-organizacao-e-aprendizagem",
+      "name": "Técnicas de estudo, organização e aprendizagem",
+      "courses": [
+        {
+          "slug": "aprendendo-a-aprender",
+          "name": "Aprendendo a aprender",
+          "topics": [
+            "Memória",
+            "Técnicas de estudo",
+            "Recursos de estudo"
+          ],
+          "note": "Disponível com legendas em Português.",
+          "source": {
+            "originalUrl": "https://pt.coursera.org/learn/aprender",
+            "provider": "pt.coursera.org",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          }
+        },
+        {
+          "slug": "como-estudar-do-jeito-certo",
+          "name": "Como estudar do jeito certo",
+          "topics": [
+            "Tempo",
+            "Técnica",
+            "Discussão"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PL5TJqBvpXQv7Q2lT7L7BrTrh6tgZY872s",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PL5TJqBvpXQv7Q2lT7L7BrTrh6tgZY872s",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "git-e-github",
+      "name": "Git e GitHub",
+      "courses": [
+        {
+          "slug": "git-e-github-para-iniciantes",
+          "name": "Git e Github para Iniciantes",
+          "topics": [
+            "Git",
+            "GitHub",
+            "Controle de versão"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLlAbYrWSYTiPA2iEiQ2PF_A9j__C4hi0A",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLlAbYrWSYTiPA2iEiQ2PF_A9j__C4hi0A",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          }
+        },
+        {
+          "slug": "git-e-github",
+          "name": "Git e GitHub",
+          "topics": [
+            "Git",
+            "GitHub",
+            "Controle de versão"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.cursoemvideo.com/curso/curso-de-git-e-github/",
+            "provider": "cursoemvideo.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          }
+        }
+      ]
+    }
+  ],
+  "specializations": [
+    {
+      "slug": "computacao-grafica",
+      "name": "Computação Gráfica",
+      "areas": [
+        "softwares gráficos",
+        "aplicações 3D",
+        "games",
+        "fotorrealismo",
+        "sistemas gráficos",
+        "simuladores",
+        "e mais"
+      ],
+      "status": "available",
+      "upstreamUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/specializations/computer_graphics.md",
+      "courses": [
+        {
+          "slug": "pixar-in-a-box",
+          "name": "Pixar in a Box",
+          "topics": [
+            "Renderização",
+            "Animação",
+            "Curvas",
+            "3D"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://pt.khanacademy.org/partner-content/pixar-latam",
+            "provider": "pt.khanacademy.org",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "3 horas/semana"
+        },
+        {
+          "slug": "essence-of-linear-algebra",
+          "name": "Essence of Linear Algebra",
+          "topics": [
+            "Vetores",
+            "Matrizes",
+            "Tensores",
+            "Espaços",
+            "Bases",
+            "Transformações"
+          ],
+          "note": "Áudio em Inglês, mas legendas em Português do Brasil.",
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 semanas",
+          "workload": "4 horas/semana"
+        },
+        {
+          "slug": "programacao-em-julia",
+          "name": "Programação em Julia",
+          "topics": [
+            "Algoritmos",
+            "Julia",
+            "Algebra Linear"
+          ],
+          "note": "Esse curso está disponível apoiando a partir de R$ 2,99/mês o Canal.",
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PL5TJqBvpXQv4TO4Y_JZExBCBzNXDLYUCj",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PL5TJqBvpXQv4TO4Y_JZExBCBzNXDLYUCj",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": null,
+          "workload": null
+        },
+        {
+          "slug": "topicos-de-computacao-grafica",
+          "name": "Tópicos de Computação Gráfica",
+          "topics": [
+            "Ray Tracing",
+            "Reflexos",
+            "Imagens",
+            "Reconstrução de Imagens"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PL5TJqBvpXQv5zNlgvgH2HGuhZHpnkT3oo",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PL5TJqBvpXQv5zNlgvgH2HGuhZHpnkT3oo",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": null,
+          "workload": null
+        },
+        {
+          "slug": "conceitos-basicos-de-computacao-grafica",
+          "name": "Conceitos Básicos de Computação Gráfica",
+          "topics": [
+            "Objetos gráficos",
+            "Modelagem geométrica",
+            "Fundamentos de sistemas gráficos"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLo4jXE-LdDTRGoEarRQXBIalJkjSP-aGA",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLo4jXE-LdDTRGoEarRQXBIalJkjSP-aGA",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "8 horas/semana"
+        },
+        {
+          "slug": "processamento-de-imagens",
+          "name": "Processamento de Imagens",
+          "topics": [
+            "Imagem digital",
+            "Quantização",
+            "Operações com imagens",
+            "Dithering",
+            "warping de imagens",
+            "Aplicações"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLo4jXE-LdDTRaFa39TdNN3FgPAKkcuHvj",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLo4jXE-LdDTRaFa39TdNN3FgPAKkcuHvj",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "8 horas/semana"
+        },
+        {
+          "slug": "processamento-de-imagens-em-python",
+          "name": "Processamento de Imagens em Python",
+          "topics": [
+            "Redimensionamento",
+            "Efeitos",
+            "Animação",
+            "Detecção"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PL5TJqBvpXQv54i_HWjd7s70vbP4Is7sK_",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PL5TJqBvpXQv54i_HWjd7s70vbP4Is7sK_",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": null,
+          "workload": null
+        },
+        {
+          "slug": "programacao-em-cpp",
+          "name": "Programação em C++",
+          "topics": [
+            "OOP",
+            "Smart Pointers",
+            "Biblioteca padrão"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLIUc9-A-aPpqrzY3YuWDUOyQLOBCb5lck",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLIUc9-A-aPpqrzY3YuWDUOyQLOBCb5lck",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "3 Semanas",
+          "workload": "4 horas/semana"
+        },
+        {
+          "slug": "opengl-cpp-graficos-3d",
+          "name": "OpenGL C++ - Gráficos 3D",
+          "topics": [
+            "OpenGL",
+            "C++",
+            "Iluminação",
+            "Câmera",
+            "Modelagem de figuras geométricas",
+            "Prática"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLVRDPs83ZhmcXYuktF3r2hfyoabg_EVPO",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLVRDPs83ZhmcXYuktF3r2hfyoabg_EVPO",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "3 Semanas",
+          "workload": "3 horas/semana"
+        }
+      ]
+    },
+    {
+      "slug": "embarcados",
+      "name": "Embarcados",
+      "areas": [
+        "internet das coisas",
+        "controles industriais",
+        "coisas inteligentes",
+        "wearables",
+        "cidades inteligentes",
+        "automobilismo",
+        "e mais"
+      ],
+      "status": "available",
+      "upstreamUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/specializations/embedded_systems.md",
+      "courses": [
+        {
+          "slug": "microeletronica",
+          "name": "Microeletrônica",
+          "topics": [
+            "Física",
+            "Fotolitografia",
+            "Oxidação",
+            "Deposição",
+            "Epitaxia",
+            "CMOS"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://integra.univesp.br/courses/2344",
+            "provider": "integra.univesp.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "7 Semanas",
+          "workload": "4 horas / semana"
+        },
+        {
+          "slug": "curso-de-c-moderno",
+          "name": "Curso de C moderno",
+          "topics": [
+            "C",
+            "GDB",
+            "Tooling",
+            "Unix"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLIfZMtpPYFP5qaS2RFQxcNVkmJLGQwyKE",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLIfZMtpPYFP5qaS2RFQxcNVkmJLGQwyKE",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "3 horas/semana"
+        },
+        {
+          "slug": "curso-de-makefile",
+          "name": "Curso de Makefile",
+          "topics": [
+            "Make",
+            "Makefile"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLLCFxfe9wkl-tCZvSCbzQGcNv9nSN5ZAP",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLLCFxfe9wkl-tCZvSCbzQGcNv9nSN5ZAP",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "3 horas/semana"
+        },
+        {
+          "slug": "conceitos-de-eletronica",
+          "name": "Conceitos de Eletrônica",
+          "topics": [
+            "Sinais",
+            "Circuitos",
+            "Energia",
+            "Polaridade"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLfdR3_dt2rbcv2CmrbeT8wu50Yga0fjE8",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLfdR3_dt2rbcv2CmrbeT8wu50Yga0fjE8",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "3 horas/semana"
+        },
+        {
+          "slug": "eletronica-embarcada",
+          "name": "Eletrônica Embarcada",
+          "topics": [
+            "Embarcados em Veículos",
+            "GNSS",
+            "Instrumentação",
+            "Implementação"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://integra.univesp.br/courses/2710",
+            "provider": "integra.univesp.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "7 Semanas",
+          "workload": "4 horas / semana"
+        },
+        {
+          "slug": "eletronica-para-iniciantes",
+          "name": "Eletrônica para Iniciantes",
+          "topics": [
+            "Esquemáticos",
+            "Portas Lógicas",
+            "Circuitos",
+            "Carga"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLZ8dBTV2_5HQpKzBt3nJex3Mbk7hmhFHl",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLZ8dBTV2_5HQpKzBt3nJex3Mbk7hmhFHl",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "5 Semanas",
+          "workload": "8 horas/semana"
+        },
+        {
+          "slug": "curso-de-avr-c",
+          "name": "Curso de AVR-C",
+          "topics": [
+            "C para Microcontroladores",
+            "Operações bit-a-bit",
+            "Datasheets"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLMdNWywlSE5QPsEeT_cXisUT366NS3U8R",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLMdNWywlSE5QPsEeT_cXisUT366NS3U8R",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "4 horas/semana"
+        },
+        {
+          "slug": "curso-de-avr-perifericos",
+          "name": "Curso de AVR Periféricos",
+          "topics": [
+            "Displays",
+            "Timers",
+            "Conversores",
+            "Comunicação"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLMdNWywlSE5TtOxRm6frvH_om1NOyj33H",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLMdNWywlSE5TtOxRm6frvH_om1NOyj33H",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "3 horas/semana"
+        },
+        {
+          "slug": "curso-de-assembly-para-atmega328",
+          "name": "Curso de Assembly para ATMega328",
+          "topics": [
+            "ASM",
+            "IO",
+            "Portas",
+            "Endereços"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=JEE9RvwEDuo&list=PLw-GnG0Kv5F7UM9y-FUmw7sI5sjdbaSpe",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLw-GnG0Kv5F7UM9y-FUmw7sI5sjdbaSpe",
+              "videoId": "JEE9RvwEDuo"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-de-cpp",
+          "name": "Curso de C++",
+          "topics": [
+            "OOP",
+            "Smart Pointers",
+            "Biblioteca padrão"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLIUc9-A-aPpqrzY3YuWDUOyQLOBCb5lck",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLIUc9-A-aPpqrzY3YuWDUOyQLOBCb5lck",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "3 Semanas",
+          "workload": "4 horas/semana"
+        },
+        {
+          "slug": "curso-de-freertos",
+          "name": "Curso de FreeRTOS",
+          "topics": [
+            "Filas",
+            "Tasks",
+            "Timers",
+            "Async"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLU15eSNTfwrnlzgvMmb1NK7l0qNo8UMKr",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLU15eSNTfwrnlzgvMmb1NK7l0qNo8UMKr",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-de-mqtt",
+          "name": "Curso de MQTT",
+          "topics": [
+            "Broker",
+            "Publisher",
+            "QoS",
+            "Mensagens"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=WqHIFSYMHy0",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "WqHIFSYMHy0"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-de-lorawan",
+          "name": "Curso de LoRaWan",
+          "topics": [
+            "Protocolo",
+            "Camadas",
+            "ADR",
+            "AU915"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=iPGXyeHv5JQ&list=PLU15eSNTfwrnd1I835eFA124rd4CVGq3e",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLU15eSNTfwrnd1I835eFA124rd4CVGq3e",
+              "videoId": "iPGXyeHv5JQ"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 Semana",
+          "workload": "3 horas/semana"
+        },
+        {
+          "slug": "curso-de-fpga",
+          "name": "Curso de FPGA",
+          "topics": [
+            "VHDL",
+            "Verilog",
+            "ASIC"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLZ8dBTV2_5HS79fVexGTtCMDUp7kjnumS",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLZ8dBTV2_5HS79fVexGTtCMDUp7kjnumS",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "4 horas/semana"
+        }
+      ]
+    },
+    {
+      "slug": "desenvolvimento-web",
+      "name": "Desenvolvimento Web",
+      "areas": [
+        "aplicações em servidor",
+        "layout de páginas web",
+        "sistemas on-line",
+        "APIs",
+        "computação em nuvem",
+        "streaming",
+        "e mais"
+      ],
+      "status": "available",
+      "upstreamUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/specializations/web_development.md",
+      "courses": [
+        {
+          "slug": "html-e-css-parte-i",
+          "name": "HTML e CSS, Parte I",
+          "topics": [
+            "Tags",
+            "Hierarquias",
+            "Semântica"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.cursoemvideo.com/curso/html5-css3-modulo1/",
+            "provider": "cursoemvideo.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "5 Semanas",
+          "workload": "8 horas/semana"
+        },
+        {
+          "slug": "html-e-css-parte-ii",
+          "name": "HTML e CSS, Parte II",
+          "topics": [
+            "Elementos",
+            "IDs",
+            "Variáveis"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.cursoemvideo.com/curso/curso-html5-e-css3-modulo-2-de-5-40-horas/",
+            "provider": "cursoemvideo.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "5 Semanas",
+          "workload": "8 horas/semana"
+        },
+        {
+          "slug": "javascript-basico",
+          "name": "JavaScript Básico",
+          "topics": [
+            "Sintaxe",
+            "DOM",
+            "Funções"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.cursoemvideo.com/curso/javascript/",
+            "provider": "cursoemvideo.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "5 Semanas",
+          "workload": "8 horas/semana"
+        },
+        {
+          "slug": "curso-de-javascript-es6",
+          "name": "Curso de JavaScript ES6",
+          "topics": [
+            "Módulos",
+            "Async/Await",
+            "Promises",
+            "Estrutura de Dados"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLWhiA_CuQkbCX9nHuk4rolDYxlLUwXpNI",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLWhiA_CuQkbCX9nHuk4rolDYxlLUwXpNI",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "debuggando-javascript",
+          "name": "Debuggando JavaScript",
+          "topics": [
+            "Logs",
+            "DEV Tools"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLg2lQYZDBwORqALpRkVPXEdgOloQz8sux",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLg2lQYZDBwORqALpRkVPXEdgOloQz8sux",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": null,
+          "workload": "30 minutos"
+        },
+        {
+          "slug": "curso-de-sass",
+          "name": "Curso de SASS",
+          "topics": [
+            "Preprocessamento CSS",
+            "Mixin",
+            "Output"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=XwPSWKnZIg4&list=PL97KElaimHeGRtfkksKwxg6IGVZi_cR7J",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PL97KElaimHeGRtfkksKwxg6IGVZi_cR7J",
+              "videoId": "XwPSWKnZIg4"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "node-js-express",
+          "name": "Node.js (Express)",
+          "topics": [
+            "Handlebars",
+            "Middlewares",
+            "Sequelize",
+            "MVC"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLJ_KhUnlXUPtbtLwaxxUxHqvcNQndmI4B",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLJ_KhUnlXUPtbtLwaxxUxHqvcNQndmI4B",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "4 horas/semana"
+        },
+        {
+          "slug": "eslint-prettier-editorconfig",
+          "name": "ESLint + Prettier + editorconfig",
+          "topics": [
+            "Formatação de Código",
+            "Padronização de Código",
+            "Linters"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=9UJYaAt7v2o",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "9UJYaAt7v2o"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": null,
+          "workload": "30 minutos"
+        },
+        {
+          "slug": "curso-basico-rest-apis",
+          "name": "Curso Básico REST APIs",
+          "topics": [
+            "Modelos de Maturidade",
+            "Verbos e Status",
+            "Recursos",
+            "Modelagem"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PL3B-OV5dZTqbaLi1f2UmXEWbcx9WyYaTX",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PL3B-OV5dZTqbaLi1f2UmXEWbcx9WyYaTX",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "4 horas/semana"
+        },
+        {
+          "slug": "curso-de-react",
+          "name": "Curso de React",
+          "topics": [
+            "Componentes",
+            "Estado",
+            "Hooks",
+            "API",
+            "Navegação"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLx4x_zx8csUh752BVDGZkxYpY9lS40fyC",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLx4x_zx8csUh752BVDGZkxYpY9lS40fyC",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 Semanas",
+          "workload": "4 horas/semana"
+        },
+        {
+          "slug": "mini-curso-de-typescript",
+          "name": "Mini-curso de TypeScript",
+          "topics": [
+            "Tipos",
+            "Compilador",
+            "Classes",
+            "Generics"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLlAbYrWSYTiPanrzauGa7vMuve7_vnXG_",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLlAbYrWSYTiPanrzauGa7vMuve7_vnXG_",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "node-express-com-typescript",
+          "name": "Node (Express) com TypeScript",
+          "topics": [
+            "Rotas",
+            "JWT",
+            "Tipos",
+            "Optionals"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLn3kOoc0oI2cQDdUEQxj75sxgRH53DmSc",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLn3kOoc0oI2cQDdUEQxj75sxgRH53DmSc",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 Semanas",
+          "workload": "2 horas/semana"
+        }
+      ]
+    },
+    {
+      "slug": "ciencia-de-dados",
+      "name": "Ciência de Dados",
+      "areas": [
+        "análise de dados",
+        "visualização de dados",
+        "machine learning",
+        "deep learning",
+        "sistemas especialistas",
+        "estatística",
+        "e mais"
+      ],
+      "status": "under_construction",
+      "upstreamUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/specializations/data_science.md",
+      "courses": [
+        {
+          "slug": "the-data-scientists-toolbox",
+          "name": "The Data Scientist’s Toolbox",
+          "topics": [
+            "Git",
+            "RMarkdown",
+            "Básico de R",
+            "Básico de Análise de Dados"
+          ],
+          "note": "Áudio em Inglês, mas legendas em Português do Brasil.",
+          "source": {
+            "originalUrl": "https://www.coursera.org/learn/data-scientists-tools?specialization=data-science-foundations-r",
+            "provider": "coursera.org",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 semanas",
+          "workload": "4 horas / semana"
+        },
+        {
+          "slug": "analise-de-dados-em-linguagem-r",
+          "name": "Análise de Dados em Linguagem R",
+          "topics": [
+            "R",
+            "RStudio",
+            "ML",
+            "Análise de Dados"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.escolavirtual.gov.br/curso/325",
+            "provider": "escolavirtual.gov.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "5 semanas",
+          "workload": "4 horas / semana"
+        },
+        {
+          "slug": "estatistica-descritiva-basica",
+          "name": "Estatística Descritiva Básica",
+          "topics": [
+            "Associações",
+            "Tipos de Variáveis",
+            "Variância e Desvio",
+            "Tipos de Gráficos"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLw9ZE443YE45QSRr576gk6ZfhbWVjiIbr",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLw9ZE443YE45QSRr576gk6ZfhbWVjiIbr",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 horas",
+          "workload": "1 semana"
+        },
+        {
+          "slug": "essence-of-linear-algebra",
+          "name": "Essence of Linear Algebra",
+          "topics": [
+            "Vetores",
+            "Matrizes",
+            "Tensores",
+            "Espaços",
+            "Bases",
+            "Transformações"
+          ],
+          "note": "Áudio em Inglês, mas legendas em Português do Brasil.",
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 semanas",
+          "workload": "4 horas/semana"
+        },
+        {
+          "slug": "getting-and-cleaning-data",
+          "name": "Getting and Cleaning Data",
+          "topics": [
+            "Manipulação de Dados",
+            "Limpeza de Dados",
+            "Expressões Regulares",
+            "APIs"
+          ],
+          "note": "Áudio em Inglês, mas legendas em Português do Brasil.",
+          "source": {
+            "originalUrl": "https://www.coursera.org/learn/data-cleaning?specialization=data-science-foundations-r",
+            "provider": "coursera.org",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 semanas",
+          "workload": "8 horas / semana"
+        },
+        {
+          "slug": "exploratory-data-analysis",
+          "name": "Exploratory Data Analysis",
+          "topics": [
+            "Plotagem de Dados",
+            "Sistemas avançados",
+            "Padrões de Dados"
+          ],
+          "note": "Áudio em Inglês, mas legendas em Português do Brasil.",
+          "source": {
+            "originalUrl": "https://www.coursera.org/learn/exploratory-data-analysis?specialization=data-science-foundations-r",
+            "provider": "coursera.org",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 semanas",
+          "workload": "15 horas / semana"
+        },
+        {
+          "slug": "reproducible-research",
+          "name": "Reproducible Research",
+          "topics": [
+            "Organização de Dados",
+            "Pesquisa"
+          ],
+          "note": "Áudio em Inglês, mas legendas em Português do Brasil.",
+          "source": {
+            "originalUrl": "https://www.coursera.org/learn/reproducible-research?specialization=data-science-foundations-r",
+            "provider": "coursera.org",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "estatistica-computacional",
+          "name": "Estatística computacional",
+          "topics": [
+            "Razão e Distribuição",
+            "Geração de Variáveis",
+            "Monte Carlo",
+            "Jacknife",
+            "AIC e BIC",
+            "DIC"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLUUx2DlFul6LjL3K9AZT2nTlyZ4o38tE7",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLUUx2DlFul6LjL3K9AZT2nTlyZ4o38tE7",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "5 semanas",
+          "workload": "4 horas / semana"
+        }
+      ]
+    },
+    {
+      "slug": "cybersecurity",
+      "name": "CyberSecurity",
+      "areas": [
+        "segurança",
+        "pentest",
+        "criptografia",
+        "autenticação",
+        "análise",
+        "estatística",
+        "e mais"
+      ],
+      "status": "under_construction",
+      "upstreamUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/specializations/cybersecurity.md",
+      "courses": [
+        {
+          "slug": "introducao-a-ciberseguranca",
+          "name": "Introdução a CiberSegurança",
+          "topics": [
+            "Segurança",
+            "Introdução"
+          ],
+          "note": "Material em inglês",
+          "source": {
+            "originalUrl": "https://www.edx.org/learn/cybersecurity/harvard-university-cs50-s-introduction-to-cybersecurity",
+            "provider": "edx.org",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "6 semanas",
+          "workload": "3 horas/semana"
+        },
+        {
+          "slug": "fundamentos-ciberseguranca",
+          "name": "Fundamentos CiberSegurança",
+          "topics": [
+            "Nomenclaturas",
+            "Encriptação",
+            "Fundamentos"
+          ],
+          "note": "Material em inglês",
+          "source": {
+            "originalUrl": "https://www.udemy.com/course/certified-secure-netizen/",
+            "provider": "udemy.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "cybersecurity",
+          "name": "Cybersecurity",
+          "topics": [
+            "Segurança",
+            "Introdução"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.eucapacito.com.br/curso-ec/cybersecurity",
+            "provider": "eucapacito.com.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "6 semanas",
+          "workload": "3 horas/semana"
+        },
+        {
+          "slug": "owasp-do-inicio",
+          "name": "OWASP do início",
+          "topics": [
+            "OWASP",
+            "Força bruta"
+          ],
+          "note": "Material em inglês",
+          "source": {
+            "originalUrl": "https://www.udemy.com/course/owasp-zap-from-scratch/",
+            "provider": "udemy.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "introducao-ao-hacking-e-pentest",
+          "name": "Introdução ao Hacking e Pentest",
+          "topics": [
+            "Pentest",
+            "Vulnerabilidades"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://solyd.com.br/treinamentos/introducao-ao-hacking-e-pentest-2/",
+            "provider": "solyd.com.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "forense-digital",
+          "name": "Forense Digital",
+          "topics": [
+            "Essencial de Forense Digital"
+          ],
+          "note": "Material em inglês",
+          "source": {
+            "originalUrl": "https://acaditi.com.br/essentials-series/#dfe",
+            "provider": "acaditi.com.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "8 semanas",
+          "workload": "5 horas/semana"
+        },
+        {
+          "slug": "sistema-de-siem",
+          "name": "Sistema de SIEM",
+          "topics": [
+            "Exemplo e Introdução à SIEM"
+          ],
+          "note": "Material em inglês",
+          "source": {
+            "originalUrl": "https://www.elastic.co/training/elastic-security-fundamentals-siem",
+            "provider": "elastic.co",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 dia",
+          "workload": "4 horas/dia"
+        },
+        {
+          "slug": "o-que-e-sast",
+          "name": "O que é SAST?",
+          "topics": [
+            "Estático",
+            "Análise"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.microfocus.com/pt-br/what-is/sast",
+            "provider": "microfocus.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "o-que-e-dast",
+          "name": "O que é DAST?",
+          "topics": [
+            "Dinâmico",
+            "Análise"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.microfocus.com/pt-br/what-is/dast",
+            "provider": "microfocus.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "o-que-e-iast",
+          "name": "O que é IAST?",
+          "topics": [
+            "SAST",
+            "DAST",
+            "IAST"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.nova8.com.br/2020/01/17/o-que-e-iast/",
+            "provider": "nova8.com.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "o-que-e-rasp",
+          "name": "O que é RASP?",
+          "topics": [
+            "RASP"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://blog.convisoappsec.com/rasp-no-cenario-de-appsec/",
+            "provider": "blog.convisoappsec.com",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "introducao-a-lgpd",
+          "name": "Introdução a LGPD",
+          "topics": [
+            "Fundamentos da Lei Geral de Proteção de Dados"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.escolavirtual.gov.br/curso/603",
+            "provider": "escolavirtual.gov.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 semanas",
+          "workload": "7 horas/semana"
+        },
+        {
+          "slug": "criptografia-parte-1",
+          "name": "Criptografia Parte 1",
+          "topics": [
+            "Criptografia"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=CcU5Kc_FN_4",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "CcU5Kc_FN_4"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "criptografia-parte-2",
+          "name": "Criptografia Parte 2",
+          "topics": [
+            "Criptografia"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=HCHqtpipwu4",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "HCHqtpipwu4"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "configurar-chaves-publicas-e-privadas",
+          "name": "Configurar chaves públicas e privadas",
+          "topics": [
+            "Chaves de autenticação"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=7BEsfupYngE",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "7BEsfupYngE"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-de-engenharia-reversa-online",
+          "name": "Curso de Engenharia Reversa Online",
+          "topics": [
+            "Introdução Engenharia Reversa"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://hackaflag.com.br/academy.html",
+            "provider": "hackaflag.com.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "6 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "teoria-e-ferramentas-de-comando-e-controle",
+          "name": "Teoria e Ferramentas de Comando e Controle",
+          "topics": [
+            "Hacking - Ferramentas de Comando e Controle"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=bUqu8fh7xUg",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "bUqu8fh7xUg"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 dias",
+          "workload": "2 horas/dia"
+        },
+        {
+          "slug": "curso-python-para-pentesters",
+          "name": "Curso Python para Pentesters",
+          "topics": [
+            "Python",
+            "Programação paralela e concorrente",
+            "Redes de computadores",
+            "Segurança ofensiva"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=KsUTiurSGJM&list=PLY-Tw02f5SDIP3CRtcaenRQc8Yz52m6XZ",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLY-Tw02f5SDIP3CRtcaenRQc8Yz52m6XZ",
+              "videoId": "KsUTiurSGJM"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "12 semanas",
+          "workload": "3 horas/semana"
+        }
+      ]
+    },
+    {
+      "slug": "devops",
+      "name": "DevOps",
+      "areas": [
+        "devops",
+        "infraestrutura",
+        "container",
+        "docker",
+        "kubernetes",
+        "CI/CD",
+        "e mais"
+      ],
+      "status": "under_construction",
+      "upstreamUrl": "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/specializations/devops.md",
+      "courses": [
+        {
+          "slug": "curso-de-linux",
+          "name": "Curso de Linux",
+          "topics": [
+            "Curso Completo para LPIC-1 Linux,  dando base para entendimento do sistema"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLucm8g_ezqNp92MmkF9p_cj4yhT-fCTl7",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLucm8g_ezqNp92MmkF9p_cj4yhT-fCTl7",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "6 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "linux-essentials",
+          "name": "Linux Essentials",
+          "topics": [
+            "GNU/Linux",
+            "Conhecimentos para a Linux Essentials"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://4linux.com.br/cursos/treinamento/linux-essentials/",
+            "provider": "4linux.com.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "12 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-basico-de-bash",
+          "name": "Curso Básico de Bash",
+          "topics": [
+            "Básico de Bash"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLXoSGejyuQGpf4X-NdGjvSlEFZhn2f2H7",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLXoSGejyuQGpf4X-NdGjvSlEFZhn2f2H7",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-de-shell-scripting",
+          "name": "Curso de Shell Scripting",
+          "topics": [
+            "Shell Scripting"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLucm8g_ezqNrYgjXC8_CgbvHbvI7dDfhs",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLucm8g_ezqNrYgjXC8_CgbvHbvI7dDfhs",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "devops-essentials",
+          "name": "DevOps Essentials",
+          "topics": [
+            "Entender a cultura DevOps",
+            "Ferramentas",
+            "Pipeline"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://4linux.com.br/cursos/treinamento/devops-essentials/",
+            "provider": "4linux.com.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "12 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "cloud-essentials",
+          "name": "Cloud Essentials",
+          "topics": [
+            "IaaS, PaaS e SaaS",
+            "GCP/AWS/Azure",
+            "SSH"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://4linux.com.br/cursos/treinamento/cloud-fundamentals/",
+            "provider": "4linux.com.br",
+            "youtube": null,
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "12 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-de-introducao-ao-vagrant",
+          "name": "Curso de Introdução ao Vagrant",
+          "topics": [
+            "Introdução ao Vagrant e seus conceitos"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLmSWX0ePcw4j6xaMvvTuYI0BgKadati5L",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLmSWX0ePcw4j6xaMvvTuYI0BgKadati5L",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-docker-completo",
+          "name": "Curso Docker Completo",
+          "topics": [
+            "Docker Básico e CLI Docker"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLg7nVxv7fa6dxsV1ftKI8FAm4YD6iZuI4",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLg7nVxv7fa6dxsV1ftKI8FAm4YD6iZuI4",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "descomplicando-o-docker",
+          "name": "Descomplicando o Docker",
+          "topics": [
+            "Docker",
+            "Containers",
+            "Docker Swarm",
+            "Docker Hub"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLf-O3X2-mxDn1VpyU2q3fuI6YYeIWp5rR",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLf-O3X2-mxDn1VpyU2q3fuI6YYeIWp5rR",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "4 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "docker-e-docker-compose-do-zero-ao-deploy",
+          "name": "Docker e Docker Compose do zero ao Deploy",
+          "topics": [
+            "Docker em produção",
+            "Docker Compose",
+            "Conceitos de Deploy"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=yb2udL9GG2U",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "yb2udL9GG2U"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "curso-de-introducao-ao-kubernetes",
+          "name": "Curso de Introdução ao Kubernetes",
+          "topics": [
+            "Introdução ao Kubernetes e seus conceitos"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PLXzx948cNtr8XI5JBemHT9OWuYSPNUtXs",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PLXzx948cNtr8XI5JBemHT9OWuYSPNUtXs",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 semanas",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "intensivo-kubernetes-o-minimo-que-um-dev-precisa-saber",
+          "name": "Intensivo Kubernetes: O mínimo que um dev precisa saber",
+          "topics": [
+            "Kubernetes essencial para desenvolvimento"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=5unI7VPnASM",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "5unI7VPnASM"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "intensivo-gitflow",
+          "name": "Intensivo Gitflow",
+          "topics": [
+            "Gitflow e seus conceitos"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/watch?v=dJjVr6Ya7B8",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": null,
+              "videoId": "dJjVr6Ya7B8"
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "1 semana",
+          "workload": "2 horas/semana"
+        },
+        {
+          "slug": "desbravando-ci-cd",
+          "name": "Desbravando CI/CD",
+          "topics": [
+            "Conceitos práticos de CI/CD"
+          ],
+          "note": null,
+          "source": {
+            "originalUrl": "https://www.youtube.com/playlist?list=PL7ScB28KYHhGTTHA2PFe0DmHmt3qU4YgM",
+            "provider": "youtube",
+            "youtube": {
+              "playlistId": "PL7ScB28KYHhGTTHA2PFe0DmHmt3qU4YgM",
+              "videoId": null
+            },
+            "author": null,
+            "institution": null,
+            "license": null
+          },
+          "duration": "2 semanas",
+          "workload": "2 horas/semana"
+        }
+      ]
+    },
+    {
+      "slug": "design-de-algoritmos",
+      "name": "Design de Algoritmos",
+      "areas": [
+        "em breve"
+      ],
+      "status": "planned",
+      "upstreamUrl": null,
+      "courses": []
+    }
+  ],
+  "practiceResources": [
+    {
+      "name": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/learn",
+      "description": "Trilhas com projetos práticos de Web, JS, APIs e dados para montar portfólio."
+    },
+    {
+      "name": "Exercism",
+      "url": "https://exercism.org/",
+      "description": "Exercícios em dezenas de linguagens com mentoria e CLI para feedback estruturado."
+    },
+    {
+      "name": "Kaggle",
+      "url": "https://www.kaggle.com/learn",
+      "description": "Projetos práticos de Data Science e IA. Oferece cursos, competições e notebooks interativos com Python e SQL."
+    },
+    {
+      "name": "HackerRank",
+      "url": "https://www.hackerrank.com/",
+      "description": "Preparação para entrevistas técnicas. Focado em desafios de algoritmos, estruturas de dados e diversas linguagens como Java e SQL."
+    },
+    {
+      "name": "LeetCode",
+      "url": "https://leetcode.com/",
+      "description": "Treinamento intensivo para entrevistas de emprego em big techs. Oferece um vasto banco de problemas, planos de estudo e discussões em fóruns."
+    },
+    {
+      "name": "SadServers",
+      "url": "https://sadservers.com/",
+      "description": "Solução de problemas em servidores Linux. Simula cenários reais de erros para praticar administração de sistemas, infraestrutura e análise de logs."
+    },
+    {
+      "name": "SQLZoo",
+      "url": "https://sqlzoo.net/",
+      "description": "Exercícios progressivos de SQL direto no navegador, ideais para fixar consultas e joins."
+    }
+  ],
+  "prerequisiteLinkMismatches": [
+    {
+      "discipline": "metodos-numericos-i",
+      "prerequisite": "introducao-a-ciencia-da-computacao-com-python-i",
+      "linkInPrerequisiteCell": "https://www.coursera.org/learn/ciencia-computacao-python-conceitos",
+      "linkInOwnRow": "https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD"
+    },
+    {
+      "discipline": "arquitetura-de-computadores-ii",
+      "prerequisite": "introducao-a-ciencia-da-computacao-com-python-ii",
+      "linkInPrerequisiteCell": "https://www.coursera.org/learn/ciencia-computacao-python-conceitos-2",
+      "linkInOwnRow": "https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD"
+    },
+    {
+      "discipline": "introducao-a-engenharia-de-software",
+      "prerequisite": "introducao-a-ciencia-da-computacao-com-python-ii",
+      "linkInPrerequisiteCell": "https://www.coursera.org/learn/ciencia-computacao-python-conceitos-2",
+      "linkInOwnRow": "https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD"
+    }
+  ]
+}

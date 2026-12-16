@@ -1,0 +1,19 @@
+node_modules/
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+
+.env
+.env.*
+!.env.example
+
+# Data retrieved from YouTube must not be stored for more than 30 days
+data/link-report.json
+data/embed-sample.json
+
+# Editor files
+*.swp

@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1d4ed8;
+  --color-brand-dark: #1e3a8a;
+  --color-danger: #b91c1c;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+  h1 {
+    @apply text-3xl font-bold tracking-tight text-balance;
+  }
+  h2 {
+    @apply mt-8 text-xl font-semibold;
+  }
+}
+
+@utility link {
+  @apply text-brand underline underline-offset-2 hover:text-brand-dark;
+}
+
+@utility button {
+  @apply inline-flex min-h-11 items-center justify-center rounded-md px-4 font-medium disabled:opacity-60 aria-disabled:cursor-progress aria-disabled:opacity-60;
+}
+
+@utility prose {
+  @apply mx-auto max-w-2xl space-y-4 leading-relaxed;
+}
