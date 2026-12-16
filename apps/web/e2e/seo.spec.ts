@@ -20,7 +20,7 @@ test("the sitemap lists pages that exist", async ({ request, baseURL }) => {
   expect(await (await request.get("/robots.txt")).text()).toContain(`${baseURL}/sitemap.xml`);
   const xml = await (await request.get("/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]!);
-  expect(urls).toHaveLength(8 + 35 + 6);
+  expect(urls).toHaveLength(9 + 35 + 6);
   for (const url of urls) expect((await request.get(url)).status(), url).toBe(200);
 });
 

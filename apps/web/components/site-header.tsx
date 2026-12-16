@@ -8,6 +8,7 @@ const links = [
   ["/mapa", "Mapa"],
   ["/especializacoes", "Especializações"],
   ["/recursos", "Recursos"],
+  ["/apoie", "Apoie"],
 ] as const;
 
 export function SiteHeader() {
@@ -22,7 +23,7 @@ export function SiteHeader() {
         </Link>
         {/* On small screens the account stays next to the name and the links go below. */}
         <nav aria-label="Principal" className="contents">
-          <ul className="order-last flex w-full flex-wrap gap-x-5 sm:order-none sm:w-auto">
+          <ul className="order-last flex w-full flex-wrap gap-x-3 text-sm md:order-none md:w-auto md:gap-x-5 md:text-base">
             {links.map(([href, label]) => (
               <li key={href}>
                 <NavLink href={href} label={label} />

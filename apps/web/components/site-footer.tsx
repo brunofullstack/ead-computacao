@@ -20,7 +20,12 @@ export function SiteFooter() {
           Esta plataforma não é afiliada à Universidade Brasileira Livre e não emite diplomas. Os
           vídeos pertencem aos seus autores.
         </p>
-        <ul className="flex gap-4">
+        <ul className="flex flex-wrap gap-x-4 gap-y-2">
+          <li>
+            <Link href="/apoie" className="link">
+              Apoie o projeto
+            </Link>
+          </li>
           <li>
             <Link href="/privacidade" className="link">
               Privacidade

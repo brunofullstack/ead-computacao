@@ -42,6 +42,16 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           </li>
         ))}
       </ol>
+      <section className="border-t border-line pt-8">
+        <h2 className="mt-0">Ajude a manter o projeto</h2>
+        <p className="mt-1 mb-4 max-w-2xl">
+          A plataforma é gratuita. Se ela ajuda nos seus estudos, considere doar qualquer valor por
+          Pix.
+        </p>
+        <Link href="/apoie" className="button border border-slate-500 hover:bg-surface">
+          Fazer uma doação
+        </Link>
+      </section>
     </div>
   );
 }

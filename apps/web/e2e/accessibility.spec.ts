@@ -10,6 +10,7 @@ const pages = [
   "/especializacoes",
   "/especializacoes/cybersecurity",
   "/recursos",
+  "/apoie",
   "/entrar",
   "/cadastrar",
   "/recuperar-senha",

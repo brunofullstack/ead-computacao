@@ -11,6 +11,7 @@ const pages = [
   "/mapa",
   "/especializacoes",
   "/recursos",
+  "/apoie",
   "/privacidade",
   "/termos",
   "/licencas",

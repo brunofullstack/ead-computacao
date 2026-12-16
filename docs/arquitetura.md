@@ -172,6 +172,8 @@ Os textos legais serão rascunhos e precisam de revisão jurídica antes do lan�
 - ao alterar `offline.html`, mude a versão do cache em `sw.js`;
 - `/api/` fica de fora, e o *navigation preload* fica desligado, para não pedir duas vezes os links de uso único enviados por e-mail.
 
+**Doações.** A página `/apoie` mostra a chave Pix do projeto e um QR Code sem valor fixo. O código fica em `lib/pix.ts` e a imagem em `public/pix.svg`: ao trocar a chave, gere os dois de novo. O site não processa nem registra pagamentos.
+
 ## 11. Riscos
 
 | Risco | Mitigação |
