@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { FinishLesson } from "@/components/finish-lesson";
 import { LessonList } from "@/components/lesson-list";
 import { LockedNotice } from "@/components/locked-notice";
 import { Player } from "@/components/player";
@@ -73,6 +74,22 @@ export default async function LessonPage({ params }: Props) {
                 key={lesson.id}
                 title={lessonTitle(lesson)}
                 src={videoEmbedUrl(lesson.externalId)}
+                videoId={lesson.externalId}
+                ended={
+                  viewer && (
+                    <FinishLesson
+                      url={
+                        lesson.completedAt === null ? `/api/v1/lessons/${lesson.id}/progress` : null
+                      }
+                      next={
+                        next && {
+                          href: `${base}/aulas/${next.id}`,
+                          title: lessonTitle(next),
+                        }
+                      }
+                    />
+                  )
+                }
                 originalUrl={lesson.originalUrl}
                 // Unknown means the data expired: the link always works.
                 embeddable={lesson.embeddable ?? false}

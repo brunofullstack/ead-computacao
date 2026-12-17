@@ -44,8 +44,9 @@ export default function PrivacyPage() {
       <p>
         Usamos cookies necessários para manter você conectado e cookies do Google Analytics para
         medir o uso do site. O navegador também guarda que você já viu o aviso de privacidade, o
-        tema que você escolheu, se os vídeos do YouTube podem carregar sem perguntar e uma página de
-        aviso para quando faltar conexão.
+        tema que você escolheu, se os vídeos do YouTube podem carregar sem perguntar, o ponto onde
+        você parou em cada vídeo e uma página de aviso para quando faltar conexão. Esses dados ficam
+        só no seu navegador.
       </p>
       <h2>YouTube</h2>
       <p>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { setYouTubeAutoload, useYouTubeAutoload } from "@/lib/youtube-consent";
 import { Button } from "./form";
+import { YouTubeFrame } from "./youtube-frame";
 
 interface Props {
   title: string;
@@ -12,22 +13,25 @@ interface Props {
   embeddable: boolean;
   /** Starts playing at once, for players opened by a button that already warns about YouTube. */
   start?: boolean;
-}
-
-const focus = (element: HTMLElement | null) => element?.focus();
-
-function withParams(src: string, autoplay: boolean) {
-  const url = new URL(src);
-  url.searchParams.set("autoplay", autoplay ? "1" : "0");
-  url.searchParams.set("hl", "pt-BR");
-  return url.toString();
+  /** For a single video: resumes where the student stopped. */
+  videoId?: string;
+  /** Shown once the video ends; needs videoId. */
+  ended?: ReactNode;
 }
 
 /**
  * Nothing is requested from YouTube until the student chooses to play, unless they chose to
  * load videos automatically in this browser.
  */
-export function Player({ title, src, originalUrl, embeddable, start = false }: Props) {
+export function Player({
+  title,
+  src,
+  originalUrl,
+  embeddable,
+  start = false,
+  videoId,
+  ended,
+}: Props) {
   const [playing, setPlaying] = useState(start);
   const [remember, setRemember] = useState(false);
   const autoload = useYouTubeAutoload();
@@ -35,15 +39,7 @@ export function Player({ title, src, originalUrl, embeddable, start = false }: P
 
   if (embeddable && (playing || autoload)) {
     return (
-      <iframe
-        ref={playing ? focus : undefined} // the button that had the focus is gone
-        title={title}
-        src={withParams(src, playing)}
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-        className="aspect-video w-full rounded-md bg-black"
-      />
+      <YouTubeFrame title={title} src={src} autoplay={playing} videoId={videoId} ended={ended} />
     );
   }
 

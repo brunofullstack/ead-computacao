@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { linkFromEmail, randomIp, signIn, signUp, uniqueEmail } from "./helpers";
 
 /** Records requests that leave the site and answers the YouTube player with a stub. */
 async function watchExternal(page: Page) {
@@ -54,4 +55,62 @@ test("videos load without asking only after the visitor chooses so", async ({ pa
   await expect(page.getByRole("button", { name: "Reproduzir vídeo" })).toBeVisible();
   await page.waitForLoadState("networkidle");
   expect(external).toEqual([]);
+});
+
+/** A stand-in for the embedded player: reports 2:05 of 10 min, then the end when asked to. */
+function fakePlayer(ends: () => boolean) {
+  const send = (message: object) =>
+    `parent.postMessage(${JSON.stringify(JSON.stringify(message))}, "*");`;
+  return `<p>player</p><script>
+    addEventListener("message", (e) => {
+      if (JSON.parse(e.data).event !== "listening") return;
+      ${send({ event: "infoDelivery", info: { currentTime: 125.4, duration: 600, playerState: 1 } })}
+      ${ends() ? send({ event: "onStateChange", info: 0 }) : ""}
+    });
+  </script>`;
+}
+
+test("the player resumes where the student stopped and offers to finish", async ({
+  page,
+  request,
+}) => {
+  await page.context().setExtraHTTPHeaders({ "x-forwarded-for": randomIp() });
+  let ends = false;
+  await page.route("https://www.youtube-nocookie.com/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: fakePlayer(() => ends) }),
+  );
+  const email = uniqueEmail();
+  await signUp(page, email);
+  await page.goto(await linkFromEmail(request, email, "Confirme seu e-mail"));
+  await signIn(page, email);
+  await expect(page.getByRole("heading", { name: "Minha conta" })).toBeVisible();
+
+  await page.goto("/disciplinas/geometria-analitica");
+  await page.getByRole("link", { name: "Primeira aula" }).click();
+  await page.getByRole("button", { name: "Reproduzir vídeo" }).click();
+  await expect(page.locator("iframe")).not.toHaveAttribute("src", /start=/);
+  await expect(page.locator("iframe")).toHaveAttribute("src", /enablejsapi=1/);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("video-positions")))
+    .toContain('"seconds":125');
+
+  // Back to the lesson: it resumes, and can start over
+  await page.reload();
+  await page.getByRole("button", { name: "Reproduzir vídeo" }).click();
+  await expect(page.locator("iframe")).toHaveAttribute("src", /start=125/);
+  await expect(page.getByText("Continuando de 2:05")).toBeVisible();
+  await page.getByRole("button", { name: "Começar do início" }).click();
+  await expect(page.locator("iframe")).not.toHaveAttribute("src", /start=/);
+  await expect(page.locator("iframe")).toBeFocused();
+
+  // At the end, one click completes the lesson and opens the next one
+  ends = true;
+  await page.reload();
+  await page.getByRole("button", { name: "Reproduzir vídeo" }).click();
+  await expect(page.getByRole("status").getByText("Você chegou ao fim do vídeo.")).toBeVisible();
+  await page.getByRole("button", { name: "Concluir e ir para a próxima aula" }).click();
+  await expect(page.getByRole("heading", { name: "Segunda aula" })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("button", { name: "Desmarcar conclusão" })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("video-positions"))).toBe("{}");
 });

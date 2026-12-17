@@ -16,3 +16,11 @@ export function formatLicense(license: string | null) {
 
 export const lessonTitle = (lesson: { title: string | null; position: number }) =>
   lesson.title ?? `Aula ${lesson.position}`;
+
+/** A position in a video, as players show it: 2:05 or 1:02:05. */
+export function formatClock(seconds: number) {
+  const total = Math.max(0, Math.floor(seconds));
+  const [h, m, s] = [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60];
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+}

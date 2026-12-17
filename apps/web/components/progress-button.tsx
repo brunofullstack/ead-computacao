@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button, StatusMessage, type Status } from "./form";
 
-const errors: Record<string, string> = {
+export const progressErrors: Record<string, string> = {
   unauthorized: "Sua sessão terminou. Entre de novo para continuar.",
   consent_required: "Aceite os termos em “Minha conta” para continuar.",
   locked: "Esta disciplina está bloqueada.",
@@ -37,7 +37,7 @@ export function ProgressButton({ url, active, labels, messages, variant = "prima
       const body = await response?.json().catch(() => null);
       setStatus({
         kind: "error",
-        text: errors[body?.error] ?? "Não foi possível salvar. Tente novamente.",
+        text: progressErrors[body?.error] ?? "Não foi possível salvar. Tente novamente.",
       });
     });
   }
