@@ -1,5 +1,10 @@
+import { getStudyOverview, listDisciplines } from "@ead/db";
 import Link from "next/link";
+import { ContinueCard } from "@/components/continue-card";
 import { StatusMessage } from "@/components/form";
+import { getDb } from "@/lib/db";
+import { getViewer } from "@/lib/session";
+import { resumable, summarize } from "@/lib/study";
 
 const steps = [
   ["Siga a grade", "As etapas mostram o que estudar primeiro e do que cada disciplina depende."],
@@ -10,8 +15,22 @@ const steps = [
   ["Acompanhe seu progresso", "Conclua as aulas de uma disciplina para abrir as próximas."],
 ] as const;
 
+async function loadStudy(userId: string) {
+  const db = getDb();
+  const [disciplines, overview] = await Promise.all([
+    listDisciplines(db, userId),
+    getStudyOverview(db, userId),
+  ]);
+  return {
+    next: resumable(overview.nextLesson, disciplines),
+    canStart: summarize(disciplines).canStart,
+  };
+}
+
 export default async function HomePage({ searchParams }: PageProps<"/">) {
   const { conta } = await searchParams;
+  const viewer = await getViewer();
+  const study = viewer && (await loadStudy(viewer.id));
   return (
     <div className="space-y-12">
       {conta === "excluida" && (
@@ -19,6 +38,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           status={{ kind: "success", text: "Sua conta e seus dados foram excluídos." }}
         />
       )}
+      {study && <ContinueCard next={study.next} canStart={study.canStart} />}
       <div className="max-w-2xl space-y-6">
         <h1 className="sm:text-5xl">Estude Ciência da Computação em português, de graça</h1>
         <p className="text-lg">
@@ -29,9 +49,11 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           <Link href="/grade" className="button bg-brand text-on-brand hover:bg-brand-hover">
             Ver a grade
           </Link>
-          <Link href="/cadastrar" className="button border border-slate-500 hover:bg-surface">
-            Criar conta
-          </Link>
+          {!viewer && (
+            <Link href="/cadastrar" className="button border border-slate-500 hover:bg-surface">
+              Criar conta
+            </Link>
+          )}
         </p>
       </div>
       <ol className="grid gap-6 border-t border-line pt-8 sm:grid-cols-3">

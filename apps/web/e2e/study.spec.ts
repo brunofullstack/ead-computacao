@@ -21,6 +21,14 @@ test("student finishes a discipline and opens the next one", async ({ page, requ
   await expect(page.getByRole("status")).toContainText("Aula concluída");
   await expect(page.getByText("1 de 2 aulas (50%)")).toBeVisible();
 
+  // The home page offers to resume from the next lesson
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Continue de onde parou" })).toBeVisible();
+  await page.getByRole("link", { name: "Segunda aula" }).click();
+  await expect(page.getByRole("heading", { name: "Segunda aula" })).toBeVisible();
+  await page.goBack();
+  await page.goBack();
+
   // The second lesson cannot be embedded
   await page.getByRole("link", { name: "Próxima aula" }).click();
   await expect(page.getByRole("link", { name: /Assistir no YouTube/ })).toHaveAttribute(
@@ -37,6 +45,8 @@ test("student finishes a discipline and opens the next one", async ({ page, requ
 
   await page.goto("/conta");
   await expect(page.getByText("1 de 35 disciplinas concluídas")).toBeVisible();
+  // Nothing left to resume in the finished discipline: suggest the next ones
+  await expect(page.getByRole("heading", { name: "Próximos passos" })).toBeVisible();
   const { progress } = await (await page.request.get("/api/v1/me/export")).json();
   expect(progress.lessons).toHaveLength(2);
   expect(progress.waivers).toMatchObject([{ discipline: "calculo-i" }]);

@@ -9,3 +9,4 @@ export {
   type ProgressResult,
 } from "./progress";
 export { getAdminStats, type AdminStats } from "./stats";
+export { getStudyOverview, type NextLesson, type StudyOverview } from "./study";
