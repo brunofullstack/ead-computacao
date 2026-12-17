@@ -8,3 +8,4 @@ export {
   unmarkLesson,
   type ProgressResult,
 } from "./progress";
+export { getAdminStats, type AdminStats } from "./stats";

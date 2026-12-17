@@ -45,6 +45,7 @@ export default defineConfig({
       BETTER_AUTH_SECRET: "only-for-tests-only-for-tests-only-for-tests",
       SMTP_URL: "smtp://localhost:1025",
       MAIL_FROM: "e2e@example.com",
+      ADMIN_EMAILS: "admin-e2e@example.com",
     },
   },
 });

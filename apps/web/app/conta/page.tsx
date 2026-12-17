@@ -4,7 +4,7 @@ import Link from "next/link";
 import { DeleteAccount, SignOut } from "@/components/account-actions";
 import { ProgressBar } from "@/components/progress-bar";
 import { getDb } from "@/lib/db";
-import { requireUser } from "@/lib/session";
+import { isAdmin, requireUser } from "@/lib/session";
 import { summarize } from "@/lib/study";
 
 export const metadata: Metadata = { title: "Minha conta", robots: { index: false } };
@@ -15,6 +15,13 @@ export default async function AccountPage() {
   return (
     <div className="prose">
       <h1>Minha conta</h1>
+      {isAdmin(user) && (
+        <p>
+          <Link href="/admin" className="link">
+            Abrir o painel administrativo
+          </Link>
+        </p>
+      )}
       <h2>Seu progresso</h2>
       <p>
         {study.disciplines.completed} de {study.disciplines.total} disciplinas concluídas e{" "}

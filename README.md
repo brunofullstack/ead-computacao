@@ -12,6 +12,7 @@ Plataforma de autoestudo em Ciência da Computação, em português do Brasil. O
 - Conta por e-mail e senha, Google ou GitHub
 - Progresso por aula e por disciplina, e a opção "Já domino este conteúdo"
 - Exportação dos dados e exclusão da conta pelo próprio aluno
+- Painel administrativo em `/admin`, só com números agregados: cadastros, alunos ativos e progresso por disciplina
 - Aulas sincronizadas com o YouTube; o player só carrega após o clique
 - Tema claro ou escuro, conforme o sistema ou a escolha do visitante
 - Instalável no celular e no computador (PWA), com aviso quando falta conexão
@@ -64,6 +65,10 @@ TEST_DATABASE_URL=postgres://ead:ead@localhost:5434/ead_test pnpm test
 ```
 
 Antes do primeiro teste e2e, rode `pnpm --filter @ead/web exec playwright install chromium`. No Ubuntu 20.04, que o Playwright não suporta mais, use o Chrome instalado: `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e`.
+
+## Painel administrativo
+
+Coloque em `ADMIN_EMAILS` os e-mails que podem abrir `/admin`, separados por vírgula. O e-mail precisa estar confirmado. Para os outros visitantes, a página responde 404. Quem tem acesso vê o link em "Minha conta".
 
 ## Aulas do YouTube
 
