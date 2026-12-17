@@ -21,6 +21,15 @@ test("student finishes a discipline and opens the next one", async ({ page, requ
   await expect(page.getByRole("status")).toContainText("Aula concluída");
   await expect(page.getByText("1 de 2 aulas (50%)")).toBeVisible();
 
+  // The lesson list marks the current and completed lessons; the next one is a click away
+  const list = page.getByRole("navigation", { name: "Aulas da disciplina" });
+  await expect(list.getByRole("link", { name: "Primeira aula (concluída)" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(list.getByText("1 de 2")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Continuar: Segunda aula" })).toBeVisible();
+
   // The home page offers to resume from the next lesson
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Continue de onde parou" })).toBeVisible();
