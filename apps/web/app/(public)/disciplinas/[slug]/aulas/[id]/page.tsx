@@ -13,6 +13,7 @@ import { getDb } from "@/lib/db";
 import { lessonTitle } from "@/lib/format";
 import { parseId } from "@/lib/parse-id";
 import { getViewer } from "@/lib/session";
+import { videoEmbedUrl } from "@/lib/youtube";
 
 const load = cache(async (slug: string, rawId: string) => {
   const id = parseId(rawId);
@@ -71,7 +72,7 @@ export default async function LessonPage({ params }: Props) {
               <Player
                 key={lesson.id}
                 title={lessonTitle(lesson)}
-                videoId={lesson.externalId}
+                src={videoEmbedUrl(lesson.externalId)}
                 originalUrl={lesson.originalUrl}
                 // Unknown means the data expired: the link always works.
                 embeddable={lesson.embeddable ?? false}

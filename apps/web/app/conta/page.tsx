@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DeleteAccount, SignOut } from "@/components/account-actions";
 import { ContinueCard } from "@/components/continue-card";
 import { ProgressBar } from "@/components/progress-bar";
+import { YouTubeAutoloadSetting } from "@/components/youtube-autoload-setting";
 import { getDb } from "@/lib/db";
 import { formatDuration } from "@/lib/format";
 import { isAdmin, requireUser } from "@/lib/session";
@@ -111,6 +112,10 @@ export default async function AccountPage() {
             <dd className="break-all">{user.email}</dd>
           </dl>
           <SignOut />
+        </div>
+        <div className="space-y-2">
+          <h3 className="font-semibold">Vídeos do YouTube</h3>
+          <YouTubeAutoloadSetting />
         </div>
         <div className="space-y-2">
           <h3 className="font-semibold">Seus dados</h3>

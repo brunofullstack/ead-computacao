@@ -1,6 +1,7 @@
 import { REQUIRED_CONSENTS } from "@ead/core";
 import type { Metadata } from "next";
 import { DraftNotice } from "@/components/draft-notice";
+import { YouTubeAutoloadSetting } from "@/components/youtube-autoload-setting";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Política de privacidade" };
@@ -43,7 +44,8 @@ export default function PrivacyPage() {
       <p>
         Usamos cookies necessários para manter você conectado e cookies do Google Analytics para
         medir o uso do site. O navegador também guarda que você já viu o aviso de privacidade, o
-        tema que você escolheu e uma página de aviso para quando faltar conexão.
+        tema que você escolheu, se os vídeos do YouTube podem carregar sem perguntar e uma página de
+        aviso para quando faltar conexão.
       </p>
       <h2>YouTube</h2>
       <p>
@@ -54,6 +56,7 @@ export default function PrivacyPage() {
         </a>
         .
       </p>
+      <YouTubeAutoloadSetting />
       <h2>Seus direitos</h2>
       <p>
         Em “Minha conta”, você pode baixar seus dados e excluir a conta. A exclusão apaga todos os

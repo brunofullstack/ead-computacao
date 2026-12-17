@@ -1,3 +1,5 @@
+import { youtubeEmbedUrl } from "@/lib/youtube";
+import { CourseVideo } from "./course-video";
 import { SourceInfo } from "./source-info";
 
 interface Props {
@@ -13,6 +15,7 @@ interface Props {
 
 export function ExternalCourse({ course, source }: Props) {
   const effort = [course.duration, course.workload].filter(Boolean).join(", ");
+  const embed = youtubeEmbedUrl(source.originalUrl);
   return (
     <li className="grid gap-x-8 gap-y-3 py-5 sm:grid-cols-[1fr_18rem]">
       <div className="space-y-1">
@@ -26,6 +29,7 @@ export function ExternalCourse({ course, source }: Props) {
         {course.note && <p className="text-sm font-medium">{course.note}</p>}
       </div>
       <SourceInfo source={source} />
+      {embed && <CourseVideo name={course.name} src={embed} originalUrl={source.originalUrl} />}
     </li>
   );
 }
