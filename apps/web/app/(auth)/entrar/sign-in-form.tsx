@@ -19,7 +19,10 @@ export function SignInForm({ initialStatus }: { initialStatus: Status | null }) 
           email: String(form.get("email")),
           password: String(form.get("password")),
         }),
-      () => router.push("/conta"),
+      () => {
+        router.push("/conta");
+        router.refresh(); // the header, in the shared layout, shows the account menu
+      },
     );
   }
 

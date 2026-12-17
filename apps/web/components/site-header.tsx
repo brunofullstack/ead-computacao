@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { isAdmin } from "@/lib/session";
 import { site } from "@/lib/site";
 import { NavLink } from "./nav-link";
 import { ThemeToggle } from "./theme-toggle";
+import { UserMenu } from "./user-menu";
 
 const links = [
   ["/grade", "Grade"],
@@ -11,7 +13,11 @@ const links = [
   ["/apoie", "Apoie"],
 ] as const;
 
-export function SiteHeader() {
+interface Props {
+  user: { name: string; email: string; emailVerified: boolean } | null;
+}
+
+export function SiteHeader({ user }: Props) {
   return (
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 px-4 py-2">
@@ -30,7 +36,11 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <NavLink href="/conta" label="Minha conta" />
+          {user ? (
+            <UserMenu name={user.name} admin={isAdmin(user)} />
+          ) : (
+            <NavLink href="/entrar" label="Entrar" />
+          )}
         </nav>
         <ThemeToggle />
       </div>

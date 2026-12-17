@@ -36,6 +36,12 @@
   body {
     @apply bg-canvas text-ink antialiased;
   }
+  html {
+    /* Keeps focused elements clear of the bottom navigation on small screens. */
+    @variant max-md {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
   }

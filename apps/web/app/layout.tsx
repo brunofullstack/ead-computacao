@@ -4,9 +4,11 @@ import type { ReactNode } from "react";
 import { PrivacyNotice } from "@/components/privacy-notice";
 import { ServiceWorker } from "@/components/service-worker";
 import { SiteFooter } from "@/components/site-footer";
+import { BottomNav } from "@/components/bottom-nav";
 import { SiteHeader } from "@/components/site-header";
 import { analyticsScript } from "@/lib/analytics";
 import { getEnv } from "@/lib/env";
+import { getSession } from "@/lib/session";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -23,7 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const user = (await getSession())?.user ?? null;
   return (
     // The script changes <html> before React starts.
     <html lang="pt-BR" suppressHydrationWarning>
@@ -33,12 +36,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <script dangerouslySetInnerHTML={{ __html: analyticsScript }} />
         )}
       </head>
-      <body className="flex min-h-dvh flex-col">
+      {/* The bottom navigation covers the end of the page on small screens. */}
+      <body className="flex min-h-dvh flex-col max-md:pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:p-3">
           Pular para o conteúdo
         </a>
         <PrivacyNotice />
-        <SiteHeader />
+        <SiteHeader user={user} />
         <main
           id="conteudo"
           tabIndex={-1}
@@ -47,6 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
+        <BottomNav signedIn={user !== null} />
         <ServiceWorker />
       </body>
     </html>
