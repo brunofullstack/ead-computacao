@@ -43,6 +43,35 @@ services:
     depends_on:
       ead-migrate: { condition: service_completed_successfully }
 
+  # Dumps the database on start and then every 24 hours. Old dumps are never removed.
+  ead-backup:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    init: true
+    command:
+      - sh
+      - -c
+      - |
+        umask 077
+        while true; do
+          file="/backups/ead-$$(date -u +%Y%m%dT%H%M%SZ).dump"
+          if pg_dump --format=custom --file=/backups/incomplete && mv /backups/incomplete "$$file"; then
+            echo "Saved $$file"
+          else
+            echo "Backup failed; next attempt in 24 hours" >&2
+          fi
+          sleep 86400
+        done
+    environment:
+      PGHOST: ead-postgres
+      PGUSER: ead
+      PGPASSWORD: ${POSTGRES_PASSWORD:?}
+      PGDATABASE: ead
+    volumes: ["${BACKUP_DIR:-./backups}:/backups"]
+    networks: [internal]
+    depends_on:
+      ead-migrate: { condition: service_completed_successfully }
+
   ead-web:
     build: { context: ., target: web }
     restart: unless-stopped

@@ -99,7 +99,17 @@ O `docker-compose.prod.yml` serve para um servidor que já tem outros projetos e
 2. Copie `.env.production.example` para `.env` e preencha os valores.
 3. Rode `docker compose up -d --build`. Para atualizar, rode `git pull` e repita o comando.
 
-As migrações, a grade e a sincronização diária das aulas rodam automaticamente.
+As migrações, a grade, a sincronização diária das aulas e o backup diário do banco rodam automaticamente.
+
+Os backups ficam em `./backups` (ou em `BACKUP_DIR`) e não são apagados automaticamente. Como contêm dados pessoais, defina por quanto tempo guardá-los. **Copie-os para fora do servidor**: no mesmo disco, eles não protegem contra a perda da máquina.
+
+Para restaurar um backup, **substituindo os dados atuais**:
+
+```bash
+docker compose stop ead-web ead-sync
+docker compose exec ead-backup pg_restore -d ead --clean --if-exists --single-transaction /backups/ARQUIVO.dump
+docker compose up -d
+```
 
 - `/api/health` indica se a aplicação e o banco respondem.
 
