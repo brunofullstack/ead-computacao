@@ -12,7 +12,7 @@ Plataforma de autoestudo em Ciência da Computação, em português do Brasil. O
 - Conta por e-mail e senha, Google ou GitHub
 - Progresso por aula e por disciplina, e a opção "Já domino este conteúdo"
 - Exportação dos dados e exclusão da conta pelo próprio aluno
-- Painel administrativo em `/admin`, só com números agregados: cadastros, alunos ativos e progresso por disciplina
+- Painel administrativo em `/admin`: cadastros, alunos ativos e evolução por período, progresso por disciplina, e a lista de alunos com busca e o histórico de cada um
 - Aulas sincronizadas com o YouTube; o player só carrega após o clique
 - Tema claro ou escuro, conforme o sistema ou a escolha do visitante
 - Instalável no celular e no computador (PWA), com aviso quando falta conexão
@@ -68,7 +68,9 @@ Antes do primeiro teste e2e, rode `pnpm --filter @ead/web exec playwright instal
 
 ## Painel administrativo
 
-Coloque em `ADMIN_EMAILS` os e-mails que podem abrir `/admin`, separados por vírgula. O e-mail precisa estar confirmado. Para os outros visitantes, a página responde 404. Quem tem acesso vê o link em "Minha conta".
+Coloque em `ADMIN_EMAILS` os e-mails que podem abrir `/admin`, separados por vírgula. O e-mail precisa estar confirmado. Para os outros visitantes, as páginas respondem 404. Quem tem acesso vê o link em "Minha conta".
+
+O painel mostra nome, e-mail e progresso de cada aluno. Não mostra senhas, endereços IP nem navegadores.
 
 ## Aulas do YouTube
 

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { formatClock, formatDuration, formatLicense } from "./format";
+import { formatAgo, formatClock, formatDay, formatDuration, formatLicense, plural } from "./format";
 import { parseId } from "./parse-id";
 
 it.each([
@@ -26,4 +26,21 @@ it("never guesses an unknown license", () => {
 
 it.each(["abc", "0", "-1", "1.5", "99999999999"])("rejects the id %s", (value) => {
   expect(parseId(value)).toBeNull();
+});
+
+it.each([
+  ["2026-06-15T15:00:00Z", "hoje"],
+  ["2026-06-14T15:00:00Z", "ontem"],
+  ["2026-06-05T15:00:00Z", "há 10 dias"],
+  ["2026-05-01T15:00:00Z", "há 1 mês"],
+  ["2026-01-01T15:00:00Z", "há 5 meses"],
+  ["2024-06-01T15:00:00Z", "há 2 anos"],
+])("says %s was %s", (date, text) => {
+  expect(formatAgo(new Date(date), new Date("2026-06-15T16:00:00Z"))).toBe(text);
+});
+
+it("formats days and plurals in Portuguese", () => {
+  expect(formatDay("2026-06-15")).toBe("15 de jun.");
+  expect(plural(1, "aula", "aulas")).toBe("1 aula");
+  expect(plural(1200, "aula", "aulas")).toBe("1.200 aulas");
 });
