@@ -15,6 +15,10 @@ interface Props {
   columns: Column[];
   /** Words for one and for many: ["cadastro", "cadastros"]. */
   unit: [string, string];
+  /** Words for what each column covers: ["dia", "dias"]. */
+  period: [string, string];
+  /** What is being counted, in one sentence. */
+  description: string;
 }
 
 const number = new Intl.NumberFormat("pt-BR");
@@ -28,10 +32,10 @@ export function niceMax(value: number) {
 
 /**
  * One series of columns on a single axis. Each column is a button that shows its value on hover
- * or focus; the chart is one tab stop, and the arrow keys move between columns. The table under
- * it gives the same values without either.
+ * or focus; the chart is one tab stop, and the arrow keys move between columns. A sentence sums
+ * the chart up, and the table under it lists the columns that are not zero, latest first.
  */
-export function ColumnChart({ title, columns, unit }: Props) {
+export function ColumnChart({ title, columns, unit, period, description }: Props) {
   const [active, setActive] = useState<number | null>(null);
   // The column that takes focus when tabbing into the chart: the most recent one at first.
   const [focusable, setFocusable] = useState(columns.length - 1);
@@ -42,6 +46,14 @@ export function ColumnChart({ title, columns, unit }: Props) {
   const labelled = new Set([0, Math.floor(last / 2), last]);
   const shown = active === null ? null : columns[active];
   const amount = (value: number) => `${number.format(value)} ${value === 1 ? unit[0] : unit[1]}`;
+
+  const filled = columns.filter((c) => c.value > 0);
+  const sum = filled.reduce((s, c) => s + c.value, 0);
+  const highest = Math.max(0, ...filled.map((c) => c.value));
+  const peaks = filled.filter((c) => c.value === highest);
+  const periods = (n: number) => `${number.format(n)} ${n === 1 ? period[0] : period[1]}`;
+  // Values over the columns, while there is room for them.
+  const showValues = columns.length <= 31 && highest < 100;
 
   function onKeyDown(event: KeyboardEvent, index: number) {
     const moves: Record<string, number> = {
@@ -59,8 +71,22 @@ export function ColumnChart({ title, columns, unit }: Props) {
 
   return (
     <figure className="space-y-2">
-      <figcaption className="font-semibold">{title}</figcaption>
-      <div className="flex gap-2">
+      <figcaption>
+        <span className="block font-semibold">{title}</span>
+        <span className="block text-sm text-muted">{description}</span>
+      </figcaption>
+      <p className="text-sm">
+        {sum === 0 ? (
+          `Nenhum registro em ${periods(columns.length)}.`
+        ) : (
+          <>
+            <strong>{amount(sum)}</strong> em {number.format(filled.length)} de{" "}
+            {periods(columns.length)}. Maior número: {number.format(highest)}
+            {peaks.length === 1 ? ` (${peaks[0]!.fullLabel}).` : `, em ${periods(peaks.length)}.`}
+          </>
+        )}
+      </p>
+      <div className="flex gap-2 pt-5">
         <div
           aria-hidden
           className="flex h-40 flex-col justify-between text-right text-xs text-muted tabular-nums"
@@ -101,11 +127,17 @@ export function ColumnChart({ title, columns, unit }: Props) {
                     className="flex h-full w-full cursor-default items-end justify-center rounded-sm focus-visible:outline-offset-0"
                   >
                     <span
-                      className={`block w-full max-w-6 rounded-t bg-brand transition-opacity ${
+                      className={`relative block w-full max-w-6 rounded-t bg-brand transition-opacity ${
                         active !== null && active !== i ? "opacity-50" : ""
                       }`}
                       style={{ height: `${(c.value / max) * 100}%` }}
-                    />
+                    >
+                      {showValues && c.value > 0 && (
+                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 text-xs font-semibold text-ink tabular-nums">
+                          {number.format(c.value)}
+                        </span>
+                      )}
+                    </span>
                   </button>
                 </li>
               ))}
@@ -140,24 +172,46 @@ export function ColumnChart({ title, columns, unit }: Props) {
           </div>
         </div>
       </div>
-      <details className="pt-2 text-sm">
-        <summary className="cursor-pointer text-muted hover:text-ink">
-          Ver os valores em tabela
-        </summary>
-        <table className="mt-2 w-full max-w-sm">
-          <caption className="sr-only">{title}</caption>
-          <tbody className="divide-y divide-line">
-            {columns.map((c) => (
-              <tr key={c.fullLabel}>
-                <th scope="row" className="py-1 pr-4 text-left font-normal">
-                  {c.fullLabel}
+      {filled.length > 0 && (
+        <details className="pt-2 text-sm">
+          <summary className="cursor-pointer text-muted hover:text-ink">
+            Ver os valores em tabela
+          </summary>
+          <table className="mt-2 w-full max-w-sm">
+            <caption className="pb-2 text-left text-muted">
+              Só {period[1]} com {unit[1]}, começando pelo registro mais recente.
+            </caption>
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="py-1 pr-4 text-left font-medium first-letter:uppercase">
+                  {period[0]}
                 </th>
-                <td className="py-1 text-right tabular-nums">{number.format(c.value)}</td>
+                <th scope="col" className="py-1 text-right font-medium first-letter:uppercase">
+                  {unit[1]}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {filled.toReversed().map((c) => (
+                <tr key={c.fullLabel}>
+                  <th scope="row" className="py-1 pr-4 text-left font-normal">
+                    {c.fullLabel}
+                  </th>
+                  <td className="py-1 text-right tabular-nums">{number.format(c.value)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr className="border-t border-line font-semibold">
+                <th scope="row" className="py-1 pr-4 text-left">
+                  Total
+                </th>
+                <td className="py-1 text-right tabular-nums">{number.format(sum)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </details>
+      )}
     </figure>
   );
 }

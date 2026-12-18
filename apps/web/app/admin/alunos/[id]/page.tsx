@@ -106,6 +106,8 @@ export default async function StudentPage({ params }: PageProps<"/admin/alunos/[
           <ColumnChart
             title="Aulas assistidas por semana"
             unit={["aula", "aulas"]}
+            period={["semana", "semanas"]}
+            description="Aulas que o aluno concluiu em cada semana."
             columns={student.lessonsPerWeek.map((w) => ({
               label: formatDay(w.day),
               fullLabel: `Semana de ${formatDay(w.day, "long")}`,

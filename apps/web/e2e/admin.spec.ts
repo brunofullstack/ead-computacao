@@ -73,6 +73,12 @@ test("an admin follows sign-ups and study, in pages that meet WCAG AA", async ({
   await expect(
     page.getByRole("list", { name: "Cadastros por dia" }).getByRole("button"),
   ).toHaveCount(7);
+  // The table leaves out the days without sign-ups, and adds up the others.
+  const signUps = page.getByRole("figure").filter({ hasText: "Cadastros por dia" });
+  await expect(signUps).toContainText("de 7 dias");
+  await signUps.getByText("Ver os valores em tabela").click();
+  await expect(signUps.getByRole("row", { name: "Total" })).toBeVisible();
+  await expect(signUps.getByRole("cell", { name: "0", exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "7 dias" })).toHaveAttribute("aria-current", "true");
   await shot(page, "overview");
   await checkAccessibility(page);

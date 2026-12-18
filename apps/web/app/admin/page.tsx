@@ -91,6 +91,8 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
             title="Cadastros por dia"
             columns={columns(o.signupsPerDay)}
             unit={["cadastro", "cadastros"]}
+            period={["dia", "dias"]}
+            description="Contas novas criadas em cada dia."
           />
         </Card>
         <Card>
@@ -98,6 +100,8 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
             title="Aulas assistidas por dia"
             columns={columns(o.lessonsPerDay)}
             unit={["aula", "aulas"]}
+            period={["dia", "dias"]}
+            description="Aulas que os alunos concluíram em cada dia."
           />
         </Card>
       </section>
