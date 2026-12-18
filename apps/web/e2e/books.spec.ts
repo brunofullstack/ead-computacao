@@ -1,0 +1,28 @@
+import { expect, test } from "@playwright/test";
+
+test("a free book opens inside the page, only when asked", async ({ page }) => {
+  const requests: string[] = [];
+  await page.route("https://penseallen.github.io/**", (route) => {
+    requests.push(route.request().url());
+    return route.fulfill({ contentType: "text/html; charset=utf-8", body: "<p>capítulo 1</p>" });
+  });
+  // The slug comes from the discipline's name in the curriculum.
+  await page.goto("/disciplinas/introducao-a-ciencia-da-computacao-com-python-i");
+  const free = page.getByRole("listitem").filter({ hasText: "Pense em Python: Pense como" });
+  await expect(free.getByText("Gratuito", { exact: true })).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect(requests).toEqual([]);
+
+  await free.getByRole("button", { name: "Ler aqui" }).click();
+  await expect(page.frameLocator("iframe").getByText("capítulo 1")).toBeVisible();
+  await free.getByRole("button", { name: "Fechar o livro" }).click();
+  await expect(page.locator("iframe")).toHaveCount(0);
+});
+
+test("books that are not free show only their details", async ({ page }) => {
+  await page.goto("/disciplinas/calculo-i");
+  const book = page.getByRole("listitem").filter({ hasText: "Cálculo: Volume I" });
+  await expect(book.getByText("ISBN 9786555584011")).toBeVisible();
+  await expect(book.getByRole("button")).toHaveCount(0);
+  await expect(book.getByRole("link")).toHaveCount(0);
+});

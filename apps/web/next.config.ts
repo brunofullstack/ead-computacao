@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+import { readerOrigins } from "./lib/book-reader";
 
 const root = path.join(import.meta.dirname, "../..");
 const envFile = path.join(root, ".env");
@@ -16,7 +17,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: ${google}`,
   `connect-src 'self' ${google} https://*.analytics.google.com`,
-  "frame-src https://www.youtube-nocookie.com",
+  `frame-src https://www.youtube-nocookie.com ${readerOrigins.join(" ")}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

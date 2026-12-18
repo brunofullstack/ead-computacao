@@ -84,6 +84,27 @@ export const lesson = pgTable(
   (t) => [unique().on(t.disciplineId, t.externalId), index().on(t.syncedAt)],
 );
 
+/** Books recommended by the upstream curriculum. `onlineUrl` is set only for free ones. */
+export const book = pgTable(
+  "book",
+  {
+    id: id(),
+    disciplineId: integer()
+      .notNull()
+      .references(() => discipline.id, { onDelete: "cascade" }),
+    position: integer().notNull(),
+    title: text().notNull(),
+    authors: text(),
+    year: text(),
+    edition: text(),
+    isbn: text(),
+    description: text(),
+    onlineUrl: text(),
+    ...timestamps,
+  },
+  (t) => [unique().on(t.disciplineId, t.position)],
+);
+
 export const specialization = pgTable("specialization", {
   id: id(),
   slug: text().notNull().unique(),

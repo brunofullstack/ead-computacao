@@ -1,7 +1,7 @@
 import { eq, notInArray, sql } from "drizzle-orm";
 import type { Db } from "../client";
 import * as t from "../schema";
-import type { Curriculum } from "./files";
+import type { Books, Curriculum } from "./files";
 
 const DEMO_LESSONS = 3;
 
@@ -78,6 +78,23 @@ export async function seedCurriculum(db: Db, curriculum: Curriculum) {
         })),
       );
     }
+  });
+}
+
+/** Replaces the reading lists. Runs after the curriculum; no student data points to books. */
+export async function seedBooks(db: Db, books: Books) {
+  await db.transaction(async (tx) => {
+    const disciplines = await tx
+      .select({ id: t.discipline.id, slug: t.discipline.slug })
+      .from(t.discipline);
+    const ids = new Map(disciplines.map((d) => [d.slug, d.id]));
+    const rows = Object.entries(books).flatMap(([slug, list]) => {
+      const disciplineId = ids.get(slug);
+      if (disciplineId === undefined) throw new Error(`Books of an unknown discipline: ${slug}`);
+      return list.map((book, i) => ({ ...book, disciplineId, position: i + 1 }));
+    });
+    await tx.delete(t.book);
+    if (rows.length > 0) await tx.insert(t.book).values(rows);
   });
 }
 

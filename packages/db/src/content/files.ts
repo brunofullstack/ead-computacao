@@ -62,13 +62,34 @@ const curationSchema = z.record(
   }),
 );
 
+const booksSchema = z.record(
+  z.string(),
+  z.array(
+    z.strictObject({
+      title: z.string().min(1),
+      authors: z.string().nullable(),
+      year: z.string().nullable(),
+      edition: z.string().nullable(),
+      isbn: z.string().nullable(),
+      description: z.string().nullable(),
+      onlineUrl: z.url({ protocol: /^https$/ }).nullable(),
+    }),
+  ),
+);
+
 export type Curriculum = z.infer<typeof curriculumSchema>;
+/** Reading list of each discipline, by slug. */
+export type Books = z.infer<typeof booksSchema>;
 export type Curation = z.infer<typeof curationSchema>;
 
 export async function readCurriculum() {
   const curriculum = curriculumSchema.parse(JSON.parse(await dataFile("curriculum.json")));
   validateCurriculum(curriculum.disciplines);
   return curriculum;
+}
+
+export async function readBooks() {
+  return booksSchema.parse(JSON.parse(await dataFile("books.json")));
 }
 
 export async function readCuration() {

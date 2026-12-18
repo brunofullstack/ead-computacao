@@ -58,6 +58,12 @@ export default function PrivacyPage() {
         .
       </p>
       <YouTubeAutoloadSetting />
+      <h2>Livros gratuitos</h2>
+      <p>
+        Alguns livros podem ser lidos dentro da plataforma, mas ficam no site de quem os publica. Ao
+        abrir um deles, seu navegador se conecta a esse site, que pode coletar dados conforme as
+        próprias regras.
+      </p>
       <h2>Seus direitos</h2>
       <p>
         Em “Minha conta”, você pode baixar seus dados e excluir a conta. A exclusão apaga todos os

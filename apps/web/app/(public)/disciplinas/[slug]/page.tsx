@@ -1,8 +1,9 @@
-import { getDiscipline } from "@ead/db";
+import { getDiscipline, listBooks } from "@ead/db";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { BookList } from "@/components/book-list";
 import { DisciplineLinks } from "@/components/discipline-links";
 import { LockedNotice } from "@/components/locked-notice";
 import { Player } from "@/components/player";
@@ -35,6 +36,7 @@ const unique = (values: (string | null)[]) => [...new Set(values.filter((v) => v
 
 export default async function DisciplinePage({ params }: PageProps<"/disciplinas/[slug]">) {
   const { viewer, discipline: d } = await load((await params).slug);
+  const books = await listBooks(getDb(), d.id);
   const locked = d.status === "locked";
   const authors = unique(d.lessonList.map((l) => l.author));
   const institutions = unique(d.lessonList.map((l) => l.institution));
@@ -139,8 +141,22 @@ export default async function DisciplinePage({ params }: PageProps<"/disciplinas
         </section>
       )}
 
+      {books.length > 0 && (
+        <section>
+          <h2>Livros</h2>
+          <p className="mt-2 text-sm text-muted">
+            Recomendados pela{" "}
+            <a href={d.readingListUrl} className="link">
+              Universidade Brasileira Livre
+            </a>
+            . São leituras de apoio e não contam no progresso.
+          </p>
+          <BookList books={books} />
+        </section>
+      )}
+
       <section>
-        <h2>Fonte e leituras</h2>
+        <h2>Fonte</h2>
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
           <dt className="font-medium">Autor</dt>
           <dd>{authors.join(", ") || "não informado"}</dd>
@@ -150,12 +166,6 @@ export default async function DisciplinePage({ params }: PageProps<"/disciplinas
           <dd>
             <a href={d.sourceUrl} className="link">
               Playlist no YouTube
-            </a>
-          </dd>
-          <dt className="font-medium">Livros</dt>
-          <dd>
-            <a href={d.readingListUrl} className="link">
-              Leituras recomendadas pela UBL
             </a>
           </dd>
         </dl>

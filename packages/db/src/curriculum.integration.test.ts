@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { beforeAll, beforeEach, expect, it } from "vitest";
-import { readCuration, readCurriculum, type Curriculum } from "./content/files";
-import { seedCurriculum, seedDemoLessons } from "./content/seed";
+import { readBooks, readCuration, readCurriculum, type Curriculum } from "./content/files";
+import { seedBooks, seedCurriculum, seedDemoLessons } from "./content/seed";
 import { purgeStaleLessons, syncLessons } from "./content/sync";
 import type { Video } from "./content/youtube";
 import {
@@ -9,6 +9,7 @@ import {
   getCurriculum,
   getDiscipline,
   getSpecialization,
+  listBooks,
   listDisciplines,
   markLesson,
   oldestSync,
@@ -63,6 +64,21 @@ describeWithDb("curriculum", (getDb) => {
     const stages = await getCurriculum(getDb());
     expect(stages.map((s) => s.disciplines.length)).toEqual([5, 5, 5, 5, 5, 5, 5]);
     expect((await getSpecialization(getDb(), "devops"))!.courses).toHaveLength(14);
+  });
+
+  it("replaces the reading lists on every seed", async () => {
+    const books = await readBooks();
+    expect(Object.keys(books).sort()).toEqual(curriculum.disciplines.map((d) => d.slug).sort());
+    await seedBooks(getDb(), books);
+    await seedBooks(getDb(), books);
+    const { id } = await detail(second);
+    expect((await listBooks(getDb(), id)).map((b) => b.title)).toEqual([
+      "Cálculo: Volume I",
+      "Um Curso de Cálculo - Vol. 1",
+      "Cálculo com Geometria Analítica",
+    ]);
+    await expect(seedBooks(getDb(), { nope: [] })).rejects.toThrow("unknown discipline");
+    expect(await listBooks(getDb(), id)).toHaveLength(3);
   });
 
   it("lets visitors open only disciplines without prerequisites", async () => {

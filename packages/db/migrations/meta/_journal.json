@@ -15,6 +15,13 @@
       "when": 1797385089812,
       "tag": "0001_marvelous_pete_wisdom",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797609758881,
+      "tag": "0002_dry_randall_flagg",
+      "breakpoints": true
     }
   ]
 }

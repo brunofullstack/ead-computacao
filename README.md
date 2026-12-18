@@ -94,7 +94,8 @@ Instituição, autor real e divisão de playlists são definidos em `data/curati
 ```bash
 git clone https://github.com/Universidade-Livre/ciencia-da-computacao /tmp/ubl
 python3 -I scripts/curriculum/extract.py /tmp/ubl data/curriculum.json
-git diff data/curriculum.json   # revise antes de gravar
+python3 -I scripts/curriculum/extract_books.py /tmp/ubl data/curriculum.json data/books.json
+git diff data/curriculum.json data/books.json   # revise antes de gravar
 pnpm db:seed
 ```
 
@@ -132,4 +133,4 @@ A aplicação deve ficar atrás de um proxy HTTPS que **substitua** o cabeçalho
 
 O código está sob a [licença MIT](LICENSE).
 
-A grade curricular em `data/curriculum.json` vem de [ciencia-da-computacao](https://github.com/Universidade-Livre/ciencia-da-computacao), Copyright (c) 2021 Universidade Brasileira Livre, sob a [licença MIT](data/UPSTREAM_LICENSE). Os vídeos pertencem aos seus autores. Este projeto não é afiliado à Universidade Brasileira Livre.
+A grade curricular em `data/curriculum.json` e as listas de livros em `data/books.json` vêm de [ciencia-da-computacao](https://github.com/Universidade-Livre/ciencia-da-computacao), Copyright (c) 2021 Universidade Brasileira Livre, sob a [licença MIT](data/UPSTREAM_LICENSE). Os vídeos e os livros pertencem aos seus autores. Este projeto não é afiliado à Universidade Brasileira Livre.

@@ -100,6 +100,25 @@ export async function getDiscipline(db: Db, slug: string, userId?: string) {
 export type DisciplineDetail = NonNullable<Awaited<ReturnType<typeof getDiscipline>>>;
 export type Lesson = DisciplineDetail["lessonList"][number];
 
+export function listBooks(db: Db, disciplineId: number) {
+  return db
+    .select({
+      id: t.book.id,
+      title: t.book.title,
+      authors: t.book.authors,
+      year: t.book.year,
+      edition: t.book.edition,
+      isbn: t.book.isbn,
+      description: t.book.description,
+      onlineUrl: t.book.onlineUrl,
+    })
+    .from(t.book)
+    .where(eq(t.book.disciplineId, disciplineId))
+    .orderBy(t.book.position);
+}
+
+export type Book = Awaited<ReturnType<typeof listBooks>>[number];
+
 export function listSpecializations(db: Db) {
   return db
     .select({
