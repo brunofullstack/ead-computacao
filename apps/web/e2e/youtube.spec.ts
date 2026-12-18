@@ -1,3 +1,4 @@
+import { createDb } from "@ead/db";
 import { expect, test, type Page } from "@playwright/test";
 import { linkFromEmail, randomIp, signIn, signUp, uniqueEmail } from "./helpers";
 
@@ -113,4 +114,35 @@ test("the player resumes where the student stopped and offers to finish", async 
   await page.goBack();
   await expect(page.getByRole("button", { name: "Desmarcar conclusão" })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("video-positions"))).toBe("{}");
+});
+
+test("before the lessons are synced, the discipline's playlist plays in the page", async ({
+  page,
+}) => {
+  // Hides the lessons of one discipline, as if they had never been synced.
+  const db = createDb(process.env.TEST_DATABASE_URL!);
+  const setStatus = (status: string) =>
+    db.$client.query(
+      `update lesson set status = $1
+       where discipline_id = (select id from discipline where slug = 'circuitos-digitais')`,
+      [status],
+    );
+  await setStatus("unavailable");
+  try {
+    const external = await watchExternal(page);
+    await page.goto("/disciplinas/circuitos-digitais");
+    await expect(page.getByText("ainda não foram carregadas")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(external).toEqual([]);
+
+    await page.getByRole("button", { name: "Reproduzir vídeo" }).click();
+    await expect(page.locator("iframe")).toHaveAttribute(
+      "src",
+      /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]+\?list=[\w-]+&autoplay=1/,
+    );
+    await expect(page.locator("iframe")).toBeFocused();
+  } finally {
+    await setStatus("available");
+    await db.$client.end();
+  }
 });

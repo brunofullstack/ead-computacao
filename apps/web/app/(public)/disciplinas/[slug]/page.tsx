@@ -5,12 +5,14 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { DisciplineLinks } from "@/components/discipline-links";
 import { LockedNotice } from "@/components/locked-notice";
+import { Player } from "@/components/player";
 import { ProgressBar } from "@/components/progress-bar";
 import { ProgressButton } from "@/components/progress-button";
 import { StatusBadge } from "@/components/status-badge";
 import { getDb } from "@/lib/db";
 import { formatDuration, lessonTitle } from "@/lib/format";
 import { getViewer } from "@/lib/session";
+import { youtubeEmbedUrl } from "@/lib/youtube";
 
 const load = cache(async (slug: string) => {
   const viewer = await getViewer();
@@ -36,6 +38,8 @@ export default async function DisciplinePage({ params }: PageProps<"/disciplinas
   const locked = d.status === "locked";
   const authors = unique(d.lessonList.map((l) => l.author));
   const institutions = unique(d.lessonList.map((l) => l.institution));
+  // Until the lessons are synced, the whole playlist plays here, without progress.
+  const fallback = d.lessonList.length === 0 ? youtubeEmbedUrl(d.sourceUrl) : null;
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -67,13 +71,24 @@ export default async function DisciplinePage({ params }: PageProps<"/disciplinas
       <section>
         <h2>Aulas</h2>
         {d.lessonList.length === 0 ? (
-          <p className="mt-3">
-            As aulas desta disciplina ainda não foram carregadas. Enquanto isso, veja a{" "}
-            <a href={d.sourceUrl} className="link">
-              playlist original
-            </a>
-            .
-          </p>
+          <div className="mt-3 space-y-3">
+            <p>
+              As aulas desta disciplina ainda não foram carregadas, então não dá para marcar o
+              progresso. Enquanto isso, assista à{" "}
+              <a href={d.sourceUrl} className="link">
+                playlist original
+              </a>{" "}
+              aqui mesmo.
+            </p>
+            {fallback && !locked && (
+              <Player
+                title={`Playlist de ${d.name}`}
+                src={fallback}
+                originalUrl={d.sourceUrl}
+                embeddable
+              />
+            )}
+          </div>
         ) : (
           <ol className="mt-3 divide-y divide-line border-y border-line">
             {d.lessonList.map((lesson) => (
