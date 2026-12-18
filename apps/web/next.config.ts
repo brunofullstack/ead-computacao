@@ -17,7 +17,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: ${google}`,
   `connect-src 'self' ${google} https://*.analytics.google.com`,
-  `frame-src https://www.youtube-nocookie.com ${readerOrigins.join(" ")}`,
+  `frame-src 'self' https://www.youtube-nocookie.com ${readerOrigins.join(" ")}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -41,6 +41,11 @@ const config: NextConfig = {
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
       ],
+    },
+    {
+      // Books kept on this site, which its own pages may frame. Replaces the policy above.
+      source: "/livros/:path*",
+      headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'self'" }],
     },
   ],
 };

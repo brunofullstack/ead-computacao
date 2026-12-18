@@ -111,6 +111,7 @@ export function listBooks(db: Db, disciplineId: number) {
       isbn: t.book.isbn,
       description: t.book.description,
       onlineUrl: t.book.onlineUrl,
+      cover: t.book.cover,
     })
     .from(t.book)
     .where(eq(t.book.disciplineId, disciplineId))

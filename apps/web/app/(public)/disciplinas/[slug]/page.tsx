@@ -79,8 +79,8 @@ export default async function DisciplinePage({ params }: PageProps<"/disciplinas
               progresso. Enquanto isso, assista à{" "}
               <a href={d.sourceUrl} className="link">
                 playlist original
-              </a>{" "}
-              aqui mesmo.
+              </a>
+              {fallback && !locked ? " aqui mesmo." : " no YouTube."}
             </p>
             {fallback && !locked && (
               <Player

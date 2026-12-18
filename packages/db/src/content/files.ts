@@ -73,6 +73,7 @@ const booksSchema = z.record(
       isbn: z.string().nullable(),
       description: z.string().nullable(),
       onlineUrl: z.url({ protocol: /^https$/ }).nullable(),
+      cover: z.string().nullable(),
     }),
   ),
 );

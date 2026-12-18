@@ -100,6 +100,8 @@ export const book = pgTable(
     isbn: text(),
     description: text(),
     onlineUrl: text(),
+    /** File name in the web app's /livros/capas. */
+    cover: text(),
     ...timestamps,
   },
   (t) => [unique().on(t.disciplineId, t.position)],

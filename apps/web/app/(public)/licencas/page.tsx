@@ -16,7 +16,8 @@ export default async function LicensesPage() {
           ciencia-da-computacao
         </a>
         , da Universidade Brasileira Livre, sob a licença abaixo. Ela cobre a grade e os textos do
-        projeto, não os vídeos, que pertencem aos seus autores.
+        projeto, não os vídeos e os livros, que pertencem aos seus autores, nem as capas, que
+        pertencem às editoras.
       </p>
       <pre lang="en" className="rounded-md bg-surface p-4 text-sm whitespace-pre-wrap">
         {license}

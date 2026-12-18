@@ -76,7 +76,7 @@ Todas as tabelas têm `created_at` e `updated_at`.
 | `discipline` | `id`, `slug` único, `name`, `stage_number` FK, `position`, `playlist_id`, `source_url`, `reading_list_url` |
 | `prerequisite` | `discipline_id` FK, `required_discipline_id` FK; PK composta; CHECK contra autorreferência |
 | `lesson` | `id`, `discipline_id` FK, `position`, `title`, `duration_seconds`, `provider`, `external_id`, `original_url`, `author`, `institution`, `license`, `embeddable`, `status` (`available`/`unavailable`), `synced_at`; único (`discipline_id`, `external_id`) |
-| `book` | `id`, `discipline_id` FK, `position`, `title`, `authors`, `year`, `edition`, `isbn`, `description`, `online_url` (só nos gratuitos); recriada a cada seed. Os sites que abrem dentro da página estão em `apps/web/lib/book-reader.ts`, que também alimenta a CSP |
+| `book` | `id`, `discipline_id` FK, `position`, `title`, `authors`, `year`, `edition`, `isbn`, `description`, `online_url` (só nos gratuitos), `cover` (arquivo em `apps/web/public/livros/capas`); recriada a cada seed. Os sites que abrem dentro da página estão em `apps/web/lib/book-reader.ts`, que também alimenta a CSP |
 | `specialization` | `id`, `slug` único, `name`, `status`, `areas` |
 | `specialization_course` | `id`, `specialization_id` FK, `position`, `name`, `duration`, `workload`, `topics`, `note`, `provider`, `original_url`, `author`, `institution`, `license` |
 

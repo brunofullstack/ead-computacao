@@ -7,11 +7,12 @@ interface Props {
   title: string;
   url: string;
   license: string;
+  pdf?: boolean;
   slow?: boolean;
 }
 
-/** Nothing is requested from the book's site until the student opens it. */
-export function BookReader({ title, url, license, slow }: Props) {
+/** `url` is a path for books kept on this site. Nothing is requested from the book's site until the student opens it. */
+export function BookReader({ title, url, license, pdf, slow }: Props) {
   const [open, setOpen] = useState(false);
   const readerId = useId();
   return (
@@ -32,7 +33,10 @@ export function BookReader({ title, url, license, slow }: Props) {
         </a>
       </div>
       <p className="text-sm text-muted">
-        Licença: {license}. O livro abre do site {new URL(url).hostname}, que pode coletar dados.
+        Licença: {license}.
+        {!url.startsWith("/") &&
+          ` O livro abre do site ${new URL(url).hostname}, que pode coletar dados.`}
+        {pdf && " É um PDF: se não aparecer inteiro no celular, abra em nova aba."}
         {slow && " É uma página grande e pode demorar para carregar."}
       </p>
       <div id={readerId}>
@@ -40,8 +44,12 @@ export function BookReader({ title, url, license, slow }: Props) {
           <iframe
             src={url}
             title={`Livro: ${title}`}
-            // Keeps the book from navigating the app away.
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            // Keeps the book from navigating the app away. Browsers do not show PDFs in a sandbox.
+            sandbox={
+              pdf
+                ? undefined
+                : "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            }
             referrerPolicy="no-referrer"
             className="h-[80svh] w-full rounded-md border border-line bg-white"
           />

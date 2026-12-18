@@ -23,6 +23,22 @@ test("books that are not free show only their details", async ({ page }) => {
   await page.goto("/disciplinas/calculo-i");
   const book = page.getByRole("listitem").filter({ hasText: "Cálculo: Volume I" });
   await expect(book.getByText("ISBN 9786555584011")).toBeVisible();
+  const cover = book.locator("img");
+  await cover.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
   await expect(book.getByRole("button")).toHaveCount(0);
   await expect(book.getByRole("link")).toHaveCount(0);
+});
+
+test("a book kept on this site can be framed by it, and only by it", async ({ page }) => {
+  await page.goto("/disciplinas/programacao-funcional-em-haskell");
+  const book = page.getByRole("listitem").filter({ hasText: "Structure and Interpretation" });
+  await book.getByRole("button", { name: "Ler aqui" }).click();
+  await expect(page.locator("iframe")).toHaveAttribute("src", "/livros/sicp.pdf");
+  const response = await page.request.get("/livros/sicp.pdf");
+  expect(response.headers()["content-type"]).toBe("application/pdf");
+  expect(response.headers()["content-security-policy"]).toBe("frame-ancestors 'self'");
+  expect(response.headers()["x-content-type-options"]).toBe("nosniff");
 });
